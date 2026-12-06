@@ -47,7 +47,8 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;ove
 .chip{font:inherit;font-size:15px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip i{width:16px;height:16px;border-radius:5px;flex:none}
 .chip span{color:var(--soft);font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip[aria-pressed=false]{opacity:.45}
+.chip[aria-pressed=false] i{background:transparent!important;border:2px solid var(--soft)}
 .detail{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:12px}
 .detail>div{background:var(--panel);border-radius:12px;padding:14px 16px}
 .detail .lbl{font-size:14px;color:var(--soft);margin:0 0 2px}
@@ -56,7 +57,7 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;ove
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .grp h3{font-size:19px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
 .grp h3 i{width:18px;height:18px;border-radius:5px}
-.grp p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.grp h3{margin-bottom:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
 td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -81,21 +82,11 @@ td.how{white-space:nowrap;color:var(--soft)}
   <div class="detail" id="detail"></div>
 </div></section>
 <section class="band" style="padding-top:8px"><div class="wrap">
-  <h2>What the keys do, by job</h2>
   <div class="groups" id="groups"></div>
 </div></section>
 <section class="band" style="padding-top:8px"><div class="wrap">
   <h2>Hold timing</h2>
-  <p class="foot" style="margin:0 0 10px">A key you release before its hold time types its letter. If you typed in the last 150 ms it always types the letter, and a home-row hold only counts when the next key is on the other hand.</p>
   <div class="scroll"><table class="settings" id="settings"></table></div>
-</div></section>
-<section class="band foot"><div class="wrap">
-  <h2 style="color:var(--ink)">Where this comes from</h2>
-  <ol>
-    <li>Keys: <code>config/eyelash_corne.keymap</code> in the private repo <code>marcinbjorn/zmk-eyelash-corne</code>.</li>
-    <li>What a combo does: <code>keymap-page/usage.json</code>, from <code>main.ahk</code> (komorebi) and <code>TextFix.ahk</code>.</li>
-    <li>Rebuild after a change: <code>node keymap-page/build.mjs</code>, then republish this page.</li>
-  </ol>
 </div></section>
 <script>
 {
@@ -103,12 +94,16 @@ const D = /*DATA*/null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G = D.groups;
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-let layer = 0, filter = null, sel = null;
+let layer = 0, sel = null;
+let hidden;
+try { hidden = new Set(JSON.parse(localStorage.getItem('kp-hidden'))); } catch (e) {}
+if (!hidden || !localStorage.getItem('kp-hidden')) hidden = new Set(['type', 'mod', 'off']);
+const save = () => { try { localStorage.setItem('kp-hidden', JSON.stringify([...hidden])); } catch (e) {} };
 
 document.getElementById('status').innerHTML =
-  `<span>On the keyboard: <b class="mono">${esc(D.flashed)}</b></span><span>Page built from <b class="mono">${esc(D.head)}</b> on ${esc(D.built)}</span><span>4 layers · 48 keys · volume knob</span>`;
+  `<span>On the keyboard: <b class="mono">${esc(D.flashed)}</b></span><span>Page built from <b class="mono">${esc(D.head)}</b> on ${esc(D.built)}</span>`;
 if (D.pending.length) document.getElementById('pending').innerHTML =
-  `<div class="pending"><b>Not on the keyboard yet.</b> The board below already shows ${D.pending.length === 1 ? 'this change' : 'these changes'}; flash the left half to apply:<ul>${D.pending.map(p => `<li>${esc(p.split('·').slice(1).join('·'))} <span class="mono">${esc(p.split('·')[0])}</span></li>`).join('')}</ul></div>`;
+  `<div class="pending"><b>Not flashed yet:</b><ul>${D.pending.map(p => `<li>${esc(p.split('·').slice(1).join('·'))} <span class="mono">${esc(p.split('·')[0])}</span></li>`).join('')}</ul></div>`;
 
 const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.layers.map((l, i) => `<button class="tab" role="tab" id="tab-${i}" data-i="${i}">${esc(l.name)}</button>`).join('');
@@ -119,7 +114,7 @@ const counts = {};
 D.layers.forEach(l => l.keys.forEach(k => new Set(groupsOf(k)).forEach(g => counts[g] = (counts[g] || 0) + 1)));
 const legend = document.getElementById('legend');
 legend.innerHTML = Object.entries(G).map(([g, [n]]) => `<button class="chip" data-g="${g}" aria-pressed="false"><i style="background:var(--${g})"></i>${esc(n)} <span>${counts[g] || 0}</span></button>`).join('');
-legend.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; filter = filter === c.dataset.g ? null : c.dataset.g; draw(); });
+legend.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; const g = c.dataset.g; hidden.has(g) ? hidden.delete(g) : hidden.add(g); save(); draw(); });
 
 // geometry
 const L = D.layout;
@@ -131,12 +126,13 @@ const fit = (s, max, w) => Math.min(max, Math.floor(w / Math.max(1, [...String(s
 function capSvg(k, p) {
   const [x, y, r, rx, ry] = L[p];
   const tf = r ? `rotate(${r / 100} ${rx} ${ry}) ` : '';
-  const dim = filter && !groupsOf(k).includes(filter) ? ' dim' : '';
-  const t = k.tap, h = k.hold;
-  let inner = `<rect class="k" x="4" y="4" width="92" height="92" rx="12" style="fill:${k.broken ? 'url(#hatch)' : tint(t.g)}"${t.g === 'trans' ? ' stroke-dasharray="6 6"' : ''}/>`;
+  const dim = '';
+  const t = k.tap, h = k.hold && !hidden.has(k.hold.g) ? k.hold : null;
+  const tOff = hidden.has(t.g) || (t.g === 'trans' && hidden.has('type'));
+  let inner = `<rect class="k" x="4" y="4" width="92" height="92" rx="12" style="fill:${k.broken ? 'url(#hatch)' : tOff ? 'var(--cap)' : tint(t.g)}"${t.g === 'trans' ? ' stroke-dasharray="6 6"' : ''}/>`;
   if (p === D.knob) inner += `<circle class="knob" cx="50" cy="50" r="40"/>`;
   if (t.g === 'trans') inner += `<text class="t" x="50" y="58" font-size="26" style="fill:#9aa0a8">▽</text>`;
-  else if (t.cap) inner += `<text class="t" x="50" y="${h ? 46 : 60}" font-size="${fit(t.cap, 30, 84)}">${esc(t.cap)}</text>`;
+  else if (t.cap) inner += `<text class="t" x="50" y="${h ? 46 : 60}" font-size="${fit(t.cap, 30, 84)}"${tOff ? ' style="fill:#b4b8bf"' : ''}>${esc(t.cap)}</text>`;
   if (h) inner += `<rect x="10" y="62" width="80" height="27" rx="7" style="fill:var(--${h.g})"/><text class="h" x="50" y="81" font-size="${fit(h.cap, 18, 74)}">${esc(h.cap)}</text>`;
   return `<g class="cap${dim}${sel === p ? ' sel' : ''}" data-p="${p}" transform="${tf}translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc((t.desc || '') + (h ? ', hold: ' + h.desc : ''))}">${inner}</g>`;
 }
@@ -146,7 +142,7 @@ board.addEventListener('keydown', e => { const c = e.target.closest('.cap'); if 
 
 function detail() {
   const el = document.getElementById('detail');
-  if (sel === null) { el.innerHTML = `<div style="grid-column:1/-1"><p class="lbl">Key detail</p><p class="val">Click a key to see its tap, hold and raw binding.</p></div>`; return; }
+  if (sel === null) { el.innerHTML = ''; return; }
   const k = D.layers[layer].keys[sel];
   const tap = k.tap.g === 'trans' ? D.layers[0].keys[sel].tap.desc + ' (from QWERTY)' : k.tap.desc;
   el.innerHTML = `<div><p class="lbl">${esc(D.layers[layer].name)} · ${esc(D.posName[sel])}</p><p class="val">Tap: ${esc(tap)}${k.knob ? `<small>${esc(k.knob)}</small>` : ''}</p></div>
@@ -158,7 +154,8 @@ function draw() {
   const l = D.layers[layer];
   board.innerHTML = `<svg viewBox="${VB}" role="img" aria-label="${esc(l.name)} layer"><defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#cfd2d7"/><rect width="5" height="14" fill="#b3b7be"/></pattern></defs>${l.keys.map(capSvg).join('')}</svg>`;
   [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', i === layer));
-  [...legend.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.g === filter));
+  [...legend.children].forEach(c => c.setAttribute('aria-pressed', !hidden.has(c.dataset.g)));
+  document.querySelectorAll('.grp').forEach(el => el.hidden = hidden.has(el.dataset.g));
   detail();
 }
 
@@ -169,7 +166,7 @@ D.layers.forEach((l, li) => l.keys.forEach((k, p) => {
   if (k.hold) (rows[k.hold.g] ||= []).push([l.name, D.posName[p], `Hold${k.hold.ms ? ' ' + k.hold.ms + ' ms' : ''}`, k.hold.desc]);
 }));
 document.getElementById('groups').innerHTML = Object.entries(G).filter(([g]) => rows[g]).map(([g, [n, about]]) =>
-  `<div class="grp" id="g-${g}"><h3><i style="background:var(--${g})"></i>${esc(n)}</h3><p>${esc(about)}${g === 'type' ? ' (QWERTY letters left out)' : ''}</p>
+  `<div class="grp" id="g-${g}" data-g="${g}"><h3><i style="background:var(--${g})"></i>${esc(n)}</h3>
   <table class="stack"><thead><tr><th>Layer</th><th>Key</th><th>How</th><th>Does</th></tr></thead><tbody>${rows[g].map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="how">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`).join('');
 
 const H = Object.entries(D.holdTaps);
