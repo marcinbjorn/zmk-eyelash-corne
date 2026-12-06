@@ -1,0 +1,401 @@
+# The only file to edit. Then run:  python keymap-gen/generate.py
+# It writes config/eyelash_corne.keymap (commit it too) and keymap-page/out/index.html.
+#
+# Layers: one grid per layer, laid out like the board (rows of 13 / 15 / 14 / 6 keys).
+#   A cell is a key (Q, LC(T), LA(LS(LC(F14)))) or a behaviour: name or name(arg,arg).
+#   No spaces inside a cell. "--" = nothing (none), "__" = same as the layer below (trans).
+#   Layers in lt() / mo() are named, not numbered. Lines starting with # are comments.
+#   3 or more spaces between cells keep the gap between the board halves in the .keymap.
+# Page: [sends] says what a key or shortcut does on the PC; [meanings] covers the other behaviours.
+
+[board]
+rows = [13, 15, 14, 6]
+sensors = "&rsr_vol &rsr_trans"
+keymap = "config/eyelash_corne.keymap"
+layout = "keymap-page/layout.json"
+
+[[layers]]
+name = "QWERTY"
+keys = '''
+gresc  Q  W  E  R  hml(LC(T),T)   --   Y  U  I  O  P  BSPC
+TAB  hlp(LGUI,A)  hml(LALT,S)  hml(LSHFT,D)  hml(LCTRL,F)  hlg(0,G)   --  --  --   H  hmr(RCTRL,J)  hmr(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
+BSLH  hml(LC(Z),Z)  hml(LC(X),X)  hml(LC(C),C)  hml(LG(V),V)  hml(LC(B),B)   C_MUTE  --   N  M  COMMA  DOT  FSLH  DEL
+# thumbs: left outer, middle, inner | right inner, middle, outer
+lt(Fn,ESC)  lt(SYMBOL,BSPC)  lt(NUMBER,SPACE)   lt(NUMBER,RET)  lt(SYMBOL,DEL)  mo(Fn)
+'''
+
+[[layers]]
+name = "NUMBER"
+keys = '''
+F19  N1  N2  N3  N4  N5   --   N6  N7  N8  N9  N0  BSPC
+F13  F14  F15  F16  F17  F18   --  --  --   LC(N)  PSCRN  caps_word  key_repeat  HOME  PG_UP
+F20  LEFT  DOWN  UP  RIGHT  LC(J)   C_MUTE  --   PSCRN  rgb_ug(RGB_SPI)  COMMA  DOT  END  PG_DN
+__  __  __   INS  DEL  __
+'''
+
+[[layers]]
+name = "SYMBOL"
+keys = '''
+LC(F19)  LS(N1)  LS(N2)  LS(N3)  LS(N4)  LS(N5)   --   LS(N6)  LS(N7)  LS(N8)  LS(N9)  LS(N0)  BSPC
+LC(F13)  LC(F14)  LC(F15)  LC(F16)  LC(F17)  LC(F18)   --  --  --   MINUS  LS(EQUAL)  BSLH  LBKT  RBKT  GRAVE
+LC(F20)  studio_unlock  out(OUT_TOG)  LA(LS(LC(F14)))  LA(LS(LC(F13)))  F24   __  --   LS(MINUS)  EQUAL  LS(BSLH)  LS(LBKT)  LS(RBKT)  LS(GRAVE)
+__  __  SPACE   RET  __  __
+'''
+
+[[layers]]
+name = "Fn"
+keys = '''
+LS(F19)  F1  F2  F3  F4  F5   --   F6  F7  F8  F9  F10  F11
+LS(F13)  LS(F14)  LS(F15)  LS(F16)  LS(F17)  LS(F18)   --  --  --   LEFT  DOWN  UP  RIGHT  PSCRN  F12
+LS(F20)  bootloader  --  --  --  F24   C_MUTE  --   HOME  PG_DN  PG_UP  END  bootloader  PAUSE_BREAK
+__  __  __   __  __  __
+'''
+
+[alias]
+"--" = "none"
+"__" = "trans"
+
+# Page groups. Order here = order on the page. color = #rrggbb.
+# plain_cap: caps of this group are not tinted. skip_base_taps: taps on the first layer are left out of its table.
+[groups]
+type  = { name = "Typing", color = "#c9ccd2", about = "Letters, numbers, symbols and editing keys", plain_cap = true, skip_base_taps = true }
+mod   = { name = "Modifiers", color = "#2f6fde", about = "Hold a home-row key for Ctrl, Shift, Alt or Win" }
+edit  = { name = "Shortcuts", color = "#15a05a", about = "Hold a key for a whole shortcut, or a shortcut on a layer" }
+wm    = { name = "komorebi", color = "#7b4fd6", about = "Window manager keys (F13–F24, from main.ahk)" }
+tf    = { name = "TextFix", color = "#ea7317", about = "Claude text rewrite (TextFix.ahk)" }
+nav   = { name = "Navigation", color = "#0b9ab3", about = "Arrows, page keys and the mouse" }
+layer = { name = "Layers", color = "#d8a200", about = "Hold a thumb key to switch layer" }
+media = { name = "Media", color = "#d33f87", about = "Mute and the volume knob" }
+sys   = { name = "Keyboard", color = "#d23b3b", about = "Bootloader, Bluetooth, output, ZMK Studio" }
+off   = { name = "Unused", color = "#7d838d", about = "Free keys, or keys that do not work" }
+
+# Modifier wrappers and their label. Order = order in shortcut text ("Ctrl+Alt+Shift+F14").
+[modifiers]
+LC = "Ctrl"
+RC = "Ctrl"
+LA = "Alt"
+RA = "AltGr"
+LS = "Shift"
+RS = "Shift"
+LG = "Win"
+RG = "Win"
+
+# What a key or shortcut does on the PC: [group, cap, description]. Description defaults to the cap.
+# Matched on the set of modifier labels + key code, so LA(LS(LC(F14))) = LC(LA(LS(F14))).
+# Sources: C:/Users/Notandi/.config/main.ahk (komorebi), C:/Users/Notandi/Tools/TextFix/TextFix.ahk.
+[sends]
+# plain keys with a label other than their code
+N1 = ["type", "1"]
+N2 = ["type", "2"]
+N3 = ["type", "3"]
+N4 = ["type", "4"]
+N5 = ["type", "5"]
+N6 = ["type", "6"]
+N7 = ["type", "7"]
+N8 = ["type", "8"]
+N9 = ["type", "9"]
+N0 = ["type", "0"]
+SEMI = ["type", ";"]
+SQT = ["type", "'"]
+BSLH = ["type", "\\"]
+FSLH = ["type", "/"]
+COMMA = ["type", ","]
+DOT = ["type", "."]
+MINUS = ["type", "-"]
+EQUAL = ["type", "="]
+LBKT = ["type", "["]
+RBKT = ["type", "]"]
+GRAVE = ["type", "`"]
+BSPC = ["type", "Bksp"]
+RET = ["type", "Enter"]
+ENTER = ["type", "Enter"]
+SPACE = ["type", "Space"]
+TAB = ["type", "Tab"]
+DEL = ["type", "Del"]
+ESC = ["type", "Esc"]
+INS = ["type", "Ins"]
+PAUSE_BREAK = ["type", "Pause"]
+PSCRN = ["edit", "PrtSc", "Print Screen"]
+# shifted symbols
+"LS(N1)" = ["type", "!"]
+"LS(N2)" = ["type", "@"]
+"LS(N3)" = ["type", "#"]
+"LS(N4)" = ["type", "$"]
+"LS(N5)" = ["type", "%"]
+"LS(N6)" = ["type", "^"]
+"LS(N7)" = ["type", "&"]
+"LS(N8)" = ["type", "*"]
+"LS(N9)" = ["type", "("]
+"LS(N0)" = ["type", ")"]
+"LS(MINUS)" = ["type", "_"]
+"LS(EQUAL)" = ["type", "+"]
+"LS(BSLH)" = ["type", "|"]
+"LS(LBKT)" = ["type", "{"]
+"LS(RBKT)" = ["type", "}"]
+"LS(GRAVE)" = ["type", "~"]
+"LS(SEMI)" = ["type", ":"]
+"LS(SQT)" = ["type", "\""]
+"LS(COMMA)" = ["type", "<"]
+"LS(DOT)" = ["type", ">"]
+"LS(FSLH)" = ["type", "?"]
+# modifiers (home-row holds)
+LCTRL = ["mod", "Ctrl", "Ctrl (left)"]
+RCTRL = ["mod", "Ctrl", "Ctrl (right)"]
+LSHFT = ["mod", "Shift", "Shift (left)"]
+RSHFT = ["mod", "Shift", "Shift (right)"]
+LALT = ["mod", "Alt", "Alt (left)"]
+RALT = ["mod", "AltGr", "AltGr (right)"]
+LGUI = ["mod", "Win", "Win (left)"]
+RGUI = ["mod", "Win", "Win (right)"]
+# navigation
+LEFT = ["nav", "←"]
+RIGHT = ["nav", "→"]
+UP = ["nav", "↑"]
+DOWN = ["nav", "↓"]
+HOME = ["nav", "Home"]
+END = ["nav", "End"]
+PG_UP = ["nav", "PgUp"]
+PG_DN = ["nav", "PgDn"]
+# media
+C_MUTE = ["media", "Mute"]
+# F-keys: komorebi, TextFix, free
+F1 = ["edit", "F1"]
+F2 = ["edit", "F2"]
+F3 = ["edit", "F3"]
+F4 = ["edit", "F4"]
+F5 = ["edit", "F5"]
+F6 = ["edit", "F6"]
+F7 = ["edit", "F7"]
+F8 = ["edit", "F8"]
+F9 = ["edit", "F9"]
+F10 = ["edit", "F10"]
+F11 = ["edit", "F11"]
+F12 = ["edit", "F12"]
+F13 = ["off", "F13", "F13: nothing uses it"]
+F14 = ["wm", "Focus ←", "komorebi: focus left"]
+F15 = ["wm", "Focus ↓", "komorebi: focus down"]
+F16 = ["wm", "Focus ↑", "komorebi: focus up"]
+F17 = ["wm", "Focus →", "komorebi: focus right"]
+F18 = ["tf", "TF menu", "TextFix menu"]
+F19 = ["wm", "Next ws", "komorebi: next workspace"]
+F20 = ["wm", "Prev ws", "komorebi: previous workspace"]
+F24 = ["wm", "Monocle", "komorebi: toggle monocle (full window)"]
+"LC(F13)" = ["off", "^F13", "Ctrl+F13: nothing uses it"]
+"LC(F14)" = ["wm", "Move ←", "komorebi: move window left"]
+"LC(F15)" = ["wm", "Move ↓", "komorebi: move window down"]
+"LC(F16)" = ["wm", "Move ↑", "komorebi: move window up"]
+"LC(F17)" = ["wm", "Move →", "komorebi: move window right"]
+"LC(F18)" = ["wm", "Promote", "komorebi: promote window"]
+"LC(F19)" = ["wm", "→ Next ws", "komorebi: move window to next workspace"]
+"LC(F20)" = ["wm", "→ Prev ws", "komorebi: move window to previous workspace"]
+"LS(F13)" = ["wm", "Unstack", "komorebi: unstack"]
+"LS(F14)" = ["wm", "Wider", "komorebi: resize, horizontal increase"]
+"LS(F15)" = ["wm", "Taller", "komorebi: resize, vertical increase"]
+"LS(F16)" = ["wm", "Shorter", "komorebi: resize, vertical decrease"]
+"LS(F17)" = ["wm", "Narrower", "komorebi: resize, horizontal decrease"]
+"LS(F18)" = ["wm", "Cycle stack", "komorebi: cycle stack next"]
+"LS(F19)" = ["wm", "Unstack all", "komorebi: unstack all"]
+"LS(F20)" = ["wm", "Stack all", "komorebi: stack all"]
+"LS(F24)" = ["wm", "Unstack", "komorebi: unstack"]
+"LA(F24)" = ["wm", "Float", "komorebi: toggle float"]
+"LC(LA(LS(F13)))" = ["tf", "TF fix", "TextFix: fix the selected text"]
+"LC(LA(LS(F14)))" = ["tf", "TF menu", "TextFix menu"]
+"LC(LA(LS(F15)))" = ["tf", "TF code", "TextFix: wrap in a code block"]
+# shortcuts
+"LC(C)" = ["edit", "Copy"]
+"LC(X)" = ["edit", "Cut"]
+"LC(Z)" = ["edit", "Undo"]
+"LG(V)" = ["edit", "Clipboard", "Windows clipboard history"]
+"LC(T)" = ["edit", "New tab"]
+"LC(B)" = ["edit", "tmux", "tmux / psmux prefix"]
+"LC(N)" = ["edit", "Ctrl N", "Ctrl+N (new window or item)"]
+"LC(J)" = ["edit", "Ctrl J", "Ctrl+J"]
+
+# Keys and shortcuts not in [sends]: a plain key goes to key_group with its code as cap;
+# a shortcut goes to combo_group with its text ("Ctrl+Alt+X") as cap.
+[defaults]
+key_group = "type"
+combo_group = "edit"
+
+# Behaviours a cell may use (besides [holdtaps]), with their argument types: key, layer or word.
+[behaviors]
+kp = ["key"]
+lt = ["layer", "key"]
+mo = ["layer"]
+none = []
+trans = []
+gresc = []
+caps_word = []
+key_repeat = []
+bootloader = []
+studio_unlock = []
+out = ["word"]
+rgb_ug = ["word"]
+
+# What a behaviour cell does, for the page: exact cell text -> [group, cap, description].
+[meanings]
+none = ["off", "", "Nothing"]
+gresc = ["type", "Esc", "Esc (with Shift or Win: ` and ~)"]
+caps_word = ["type", "Caps word", "Caps Word: capitals until the end of the word"]
+key_repeat = ["type", "Repeat", "Repeat the last key"]
+bootloader = ["sys", "Boot", "Bootloader: this half shows up as a USB drive for flashing"]
+studio_unlock = ["sys", "Unlock", "Unlock ZMK Studio"]
+"out(OUT_TOG)" = ["sys", "USB/BT", "Switch output USB ↔ Bluetooth"]
+"rgb_ug(RGB_SPI)" = ["sys", "RGB fx+", "Underglow effect speed up"]
+
+# A layer argument (lt hold, mo) on the page. {layer} = the layer's name.
+[layer_keys]
+hold = ["layer", "{layer}", "{layer} layer while held"]
+
+# The transparent behaviour. {base} = the first layer's name. Its caps hide with group hides_with.
+[transparent]
+behavior = "trans"
+desc = "Same as {base}"
+hides_with = "type"
+
+# Hold-taps: cell hml(HOLD,TAP). only_with = sets from [positions.sets] whose keys trigger the hold.
+[holdtaps.hml]
+node = "home_row_mod_left"
+name = "Hold-tap left hand"
+flavor = "tap-preferred"
+hold_ms = 250
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["right", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hmr]
+node = "home_row_mod_right"
+name = "Hold-tap right hand"
+flavor = "tap-preferred"
+hold_ms = 250
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["left", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hlp]
+node = "home_row_mod_left_pinky"
+name = "Hold-tap left pinky"
+flavor = "tap-preferred"
+hold_ms = 300
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["right", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hrp]
+node = "home_row_mod_right_pinky"
+name = "Hold-tap right pinky"
+flavor = "tap-preferred"
+hold_ms = 300
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["left", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hlg]
+node = "hold_tap_left_slow"
+name = "Hold-tap left slow (G)"
+flavor = "tap-preferred"
+hold_ms = 400
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["right", "middle", "thumbs"]
+on_release = true
+hold = "tf_menu"
+tap = "kp"
+hold_meaning = ["tf", "TF menu", "TextFix menu (F18, sent when you let go)"]
+
+[positions]
+broken = [6, 19, 20, 21, 35]
+broken_binding = "none"
+broken_meaning = ["off", "", "Does not work (broken joystick)"]
+broken_name = "joystick"
+knob = 34
+knob_name = "knob press"
+knob_note = "Turn: volume up / down"
+default_name = "{cap} key"
+
+[positions.names]
+42 = "left thumb, outer"
+43 = "left thumb, middle"
+44 = "left thumb, inner"
+45 = "right thumb, inner"
+46 = "right thumb, middle"
+47 = "right thumb, outer"
+
+[positions.sets]
+left = [0, 1, 2, 3, 4, 5, 13, 14, 15, 16, 17, 18, 28, 29, 30, 31, 32, 33]
+right = [7, 8, 9, 10, 11, 12, 22, 23, 24, 25, 26, 27, 36, 37, 38, 39, 40, 41]
+middle = [6, 19, 20, 21, 34, 35]
+thumbs = [42, 43, 44, 45, 46, 47]
+
+[[combos]]
+name = "softoff"
+positions = [1, 15, 29]
+binding = "&soft_off"
+
+# Raw devicetree, copied into the .keymap as it is.
+[dts]
+preamble = '''
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 600   // same speed as the old firmware
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
+
+#include <input/processors.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <behaviors.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk/rgb.h>
+
+&soft_off { hold-time-ms = <2000>; };
+'''
+macros = '''
+        tf_menu: textfix_menu {
+            compatible = "zmk,behavior-macro";
+            display-name = "TextFix menu on release";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <30>;
+            // like kanata: wait until G is released, then tap F18 (TextFix menu) once,
+            // so no modifiers are held while TextFix copies the selection
+            bindings
+                = <&macro_pause_for_release>
+                , <&macro_tap &kp F18>
+                ;
+        };
+'''
+behaviors = '''
+        td0: td0 {
+            compatible = "zmk,behavior-tap-dance";
+            display-name = "Shift/Caps Lock Tap Dance";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_SHIFT>, <&kp CAPS>;
+        };
+
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp C_VOL_UP>;
+            ccw-binding = <&kp C_VOL_DN>;
+        };
+
+        rsr_trans: rsr_trans {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <0>;
+        };
+'''

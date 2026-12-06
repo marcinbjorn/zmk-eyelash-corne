@@ -1,0 +1,1961 @@
+{
+ "layers": [
+  {
+   "name": "QWERTY",
+   "keys": [
+    {
+     "raw": "&gresc",
+     "tap": {
+      "g": "type",
+      "cap": "Esc",
+      "desc": "Esc (with Shift or Win: ` and ~)"
+     }
+    },
+    {
+     "raw": "&kp Q",
+     "tap": {
+      "g": "type",
+      "cap": "Q",
+      "desc": "Q",
+      "combo": "Q"
+     }
+    },
+    {
+     "raw": "&kp W",
+     "tap": {
+      "g": "type",
+      "cap": "W",
+      "desc": "W",
+      "combo": "W"
+     }
+    },
+    {
+     "raw": "&kp E",
+     "tap": {
+      "g": "type",
+      "cap": "E",
+      "desc": "E",
+      "combo": "E"
+     }
+    },
+    {
+     "raw": "&kp R",
+     "tap": {
+      "g": "type",
+      "cap": "R",
+      "desc": "R",
+      "combo": "R"
+     }
+    },
+    {
+     "raw": "&hml LC(T) T",
+     "tap": {
+      "g": "type",
+      "cap": "T",
+      "desc": "T",
+      "combo": "T"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "New tab",
+      "desc": "New tab",
+      "combo": "Ctrl+T",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp Y",
+     "tap": {
+      "g": "type",
+      "cap": "Y",
+      "desc": "Y",
+      "combo": "Y"
+     }
+    },
+    {
+     "raw": "&kp U",
+     "tap": {
+      "g": "type",
+      "cap": "U",
+      "desc": "U",
+      "combo": "U"
+     }
+    },
+    {
+     "raw": "&kp I",
+     "tap": {
+      "g": "type",
+      "cap": "I",
+      "desc": "I",
+      "combo": "I"
+     }
+    },
+    {
+     "raw": "&kp O",
+     "tap": {
+      "g": "type",
+      "cap": "O",
+      "desc": "O",
+      "combo": "O"
+     }
+    },
+    {
+     "raw": "&kp P",
+     "tap": {
+      "g": "type",
+      "cap": "P",
+      "desc": "P",
+      "combo": "P"
+     }
+    },
+    {
+     "raw": "&kp BSPC",
+     "tap": {
+      "g": "type",
+      "cap": "Bksp",
+      "desc": "Bksp",
+      "combo": "Bksp"
+     }
+    },
+    {
+     "raw": "&kp TAB",
+     "tap": {
+      "g": "type",
+      "cap": "Tab",
+      "desc": "Tab",
+      "combo": "Tab"
+     }
+    },
+    {
+     "raw": "&hlp LGUI A",
+     "tap": {
+      "g": "type",
+      "cap": "A",
+      "desc": "A",
+      "combo": "A"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Win",
+      "desc": "Win (left)",
+      "ms": 300
+     },
+     "ht": "hlp"
+    },
+    {
+     "raw": "&hml LALT S",
+     "tap": {
+      "g": "type",
+      "cap": "S",
+      "desc": "S",
+      "combo": "S"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Alt",
+      "desc": "Alt (left)",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LSHFT D",
+     "tap": {
+      "g": "type",
+      "cap": "D",
+      "desc": "D",
+      "combo": "D"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Shift",
+      "desc": "Shift (left)",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LCTRL F",
+     "tap": {
+      "g": "type",
+      "cap": "F",
+      "desc": "F",
+      "combo": "F"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Ctrl",
+      "desc": "Ctrl (left)",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hlg 0 G",
+     "tap": {
+      "g": "type",
+      "cap": "G",
+      "desc": "G",
+      "combo": "G"
+     },
+     "hold": {
+      "g": "tf",
+      "cap": "TF menu",
+      "desc": "TextFix menu (F18, sent when you let go)",
+      "ms": 400
+     },
+     "ht": "hlg"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp H",
+     "tap": {
+      "g": "type",
+      "cap": "H",
+      "desc": "H",
+      "combo": "H"
+     }
+    },
+    {
+     "raw": "&hmr RCTRL J",
+     "tap": {
+      "g": "type",
+      "cap": "J",
+      "desc": "J",
+      "combo": "J"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Ctrl",
+      "desc": "Ctrl (right)",
+      "ms": 250
+     },
+     "ht": "hmr"
+    },
+    {
+     "raw": "&hmr RSHFT K",
+     "tap": {
+      "g": "type",
+      "cap": "K",
+      "desc": "K",
+      "combo": "K"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Shift",
+      "desc": "Shift (right)",
+      "ms": 250
+     },
+     "ht": "hmr"
+    },
+    {
+     "raw": "&hmr RALT L",
+     "tap": {
+      "g": "type",
+      "cap": "L",
+      "desc": "L",
+      "combo": "L"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "AltGr",
+      "desc": "AltGr (right)",
+      "ms": 250
+     },
+     "ht": "hmr"
+    },
+    {
+     "raw": "&hrp RGUI SEMI",
+     "tap": {
+      "g": "type",
+      "cap": ";",
+      "desc": ";",
+      "combo": ";"
+     },
+     "hold": {
+      "g": "mod",
+      "cap": "Win",
+      "desc": "Win (right)",
+      "ms": 300
+     },
+     "ht": "hrp"
+    },
+    {
+     "raw": "&kp SQT",
+     "tap": {
+      "g": "type",
+      "cap": "'",
+      "desc": "'",
+      "combo": "'"
+     }
+    },
+    {
+     "raw": "&kp BSLH",
+     "tap": {
+      "g": "type",
+      "cap": "\\",
+      "desc": "\\",
+      "combo": "\\"
+     }
+    },
+    {
+     "raw": "&hml LC(Z) Z",
+     "tap": {
+      "g": "type",
+      "cap": "Z",
+      "desc": "Z",
+      "combo": "Z"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "Undo",
+      "desc": "Undo",
+      "combo": "Ctrl+Z",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LC(X) X",
+     "tap": {
+      "g": "type",
+      "cap": "X",
+      "desc": "X",
+      "combo": "X"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "Cut",
+      "desc": "Cut",
+      "combo": "Ctrl+X",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LC(C) C",
+     "tap": {
+      "g": "type",
+      "cap": "C",
+      "desc": "C",
+      "combo": "C"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "Copy",
+      "desc": "Copy",
+      "combo": "Ctrl+C",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LG(V) V",
+     "tap": {
+      "g": "type",
+      "cap": "V",
+      "desc": "V",
+      "combo": "V"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "Clipboard",
+      "desc": "Windows clipboard history",
+      "combo": "Win+V",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&hml LC(B) B",
+     "tap": {
+      "g": "type",
+      "cap": "B",
+      "desc": "B",
+      "combo": "B"
+     },
+     "hold": {
+      "g": "edit",
+      "cap": "tmux",
+      "desc": "tmux / psmux prefix",
+      "combo": "Ctrl+B",
+      "ms": 250
+     },
+     "ht": "hml"
+    },
+    {
+     "raw": "&kp C_MUTE",
+     "tap": {
+      "g": "media",
+      "cap": "Mute",
+      "desc": "Mute",
+      "combo": "Mute"
+     },
+     "knob": "Turn: volume up / down"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp N",
+     "tap": {
+      "g": "type",
+      "cap": "N",
+      "desc": "N",
+      "combo": "N"
+     }
+    },
+    {
+     "raw": "&kp M",
+     "tap": {
+      "g": "type",
+      "cap": "M",
+      "desc": "M",
+      "combo": "M"
+     }
+    },
+    {
+     "raw": "&kp COMMA",
+     "tap": {
+      "g": "type",
+      "cap": ",",
+      "desc": ",",
+      "combo": ","
+     }
+    },
+    {
+     "raw": "&kp DOT",
+     "tap": {
+      "g": "type",
+      "cap": ".",
+      "desc": ".",
+      "combo": "."
+     }
+    },
+    {
+     "raw": "&kp FSLH",
+     "tap": {
+      "g": "type",
+      "cap": "/",
+      "desc": "/",
+      "combo": "/"
+     }
+    },
+    {
+     "raw": "&kp DEL",
+     "tap": {
+      "g": "type",
+      "cap": "Del",
+      "desc": "Del",
+      "combo": "Del"
+     }
+    },
+    {
+     "raw": "&lt 3 ESC",
+     "tap": {
+      "g": "type",
+      "cap": "Esc",
+      "desc": "Esc",
+      "combo": "Esc"
+     },
+     "hold": {
+      "g": "layer",
+      "cap": "Fn",
+      "desc": "Fn layer while held"
+     }
+    },
+    {
+     "raw": "&lt 2 BSPC",
+     "tap": {
+      "g": "type",
+      "cap": "Bksp",
+      "desc": "Bksp",
+      "combo": "Bksp"
+     },
+     "hold": {
+      "g": "layer",
+      "cap": "SYMBOL",
+      "desc": "SYMBOL layer while held"
+     }
+    },
+    {
+     "raw": "&lt 1 SPACE",
+     "tap": {
+      "g": "type",
+      "cap": "Space",
+      "desc": "Space",
+      "combo": "Space"
+     },
+     "hold": {
+      "g": "layer",
+      "cap": "NUMBER",
+      "desc": "NUMBER layer while held"
+     }
+    },
+    {
+     "raw": "&lt 1 RET",
+     "tap": {
+      "g": "type",
+      "cap": "Enter",
+      "desc": "Enter",
+      "combo": "Enter"
+     },
+     "hold": {
+      "g": "layer",
+      "cap": "NUMBER",
+      "desc": "NUMBER layer while held"
+     }
+    },
+    {
+     "raw": "&lt 2 DEL",
+     "tap": {
+      "g": "type",
+      "cap": "Del",
+      "desc": "Del",
+      "combo": "Del"
+     },
+     "hold": {
+      "g": "layer",
+      "cap": "SYMBOL",
+      "desc": "SYMBOL layer while held"
+     }
+    },
+    {
+     "raw": "&mo 3",
+     "tap": {
+      "g": "type",
+      "cap": "&mo 3",
+      "desc": "&mo 3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "NUMBER",
+   "keys": [
+    {
+     "raw": "&kp F19",
+     "tap": {
+      "g": "wm",
+      "cap": "Next ws",
+      "desc": "komorebi: next workspace",
+      "combo": "F19"
+     }
+    },
+    {
+     "raw": "&kp N1",
+     "tap": {
+      "g": "type",
+      "cap": "1",
+      "desc": "1",
+      "combo": "1"
+     }
+    },
+    {
+     "raw": "&kp N2",
+     "tap": {
+      "g": "type",
+      "cap": "2",
+      "desc": "2",
+      "combo": "2"
+     }
+    },
+    {
+     "raw": "&kp N3",
+     "tap": {
+      "g": "type",
+      "cap": "3",
+      "desc": "3",
+      "combo": "3"
+     }
+    },
+    {
+     "raw": "&kp N4",
+     "tap": {
+      "g": "type",
+      "cap": "4",
+      "desc": "4",
+      "combo": "4"
+     }
+    },
+    {
+     "raw": "&kp N5",
+     "tap": {
+      "g": "type",
+      "cap": "5",
+      "desc": "5",
+      "combo": "5"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp N6",
+     "tap": {
+      "g": "type",
+      "cap": "6",
+      "desc": "6",
+      "combo": "6"
+     }
+    },
+    {
+     "raw": "&kp N7",
+     "tap": {
+      "g": "type",
+      "cap": "7",
+      "desc": "7",
+      "combo": "7"
+     }
+    },
+    {
+     "raw": "&kp N8",
+     "tap": {
+      "g": "type",
+      "cap": "8",
+      "desc": "8",
+      "combo": "8"
+     }
+    },
+    {
+     "raw": "&kp N9",
+     "tap": {
+      "g": "type",
+      "cap": "9",
+      "desc": "9",
+      "combo": "9"
+     }
+    },
+    {
+     "raw": "&kp N0",
+     "tap": {
+      "g": "type",
+      "cap": "0",
+      "desc": "0",
+      "combo": "0"
+     }
+    },
+    {
+     "raw": "&kp BSPC",
+     "tap": {
+      "g": "type",
+      "cap": "Bksp",
+      "desc": "Bksp",
+      "combo": "Bksp"
+     }
+    },
+    {
+     "raw": "&kp F13",
+     "tap": {
+      "g": "off",
+      "cap": "F13",
+      "desc": "F13: nothing uses it",
+      "combo": "F13"
+     }
+    },
+    {
+     "raw": "&kp F14",
+     "tap": {
+      "g": "wm",
+      "cap": "Focus ←",
+      "desc": "komorebi: focus left",
+      "combo": "F14"
+     }
+    },
+    {
+     "raw": "&kp F15",
+     "tap": {
+      "g": "wm",
+      "cap": "Focus ↓",
+      "desc": "komorebi: focus down",
+      "combo": "F15"
+     }
+    },
+    {
+     "raw": "&kp F16",
+     "tap": {
+      "g": "wm",
+      "cap": "Focus ↑",
+      "desc": "komorebi: focus up",
+      "combo": "F16"
+     }
+    },
+    {
+     "raw": "&kp F17",
+     "tap": {
+      "g": "wm",
+      "cap": "Focus →",
+      "desc": "komorebi: focus right",
+      "combo": "F17"
+     }
+    },
+    {
+     "raw": "&kp F18",
+     "tap": {
+      "g": "tf",
+      "cap": "TF menu",
+      "desc": "TextFix menu",
+      "combo": "F18"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp LC(N)",
+     "tap": {
+      "g": "edit",
+      "cap": "Ctrl N",
+      "desc": "Ctrl+N (new window or item)",
+      "combo": "Ctrl+N"
+     }
+    },
+    {
+     "raw": "&kp PSCRN",
+     "tap": {
+      "g": "edit",
+      "cap": "PrtSc",
+      "desc": "Print Screen",
+      "combo": "PrtSc"
+     }
+    },
+    {
+     "raw": "&caps_word",
+     "tap": {
+      "g": "type",
+      "cap": "Caps word",
+      "desc": "Caps Word: capitals until the end of the word"
+     }
+    },
+    {
+     "raw": "&key_repeat",
+     "tap": {
+      "g": "type",
+      "cap": "Repeat",
+      "desc": "Repeat the last key"
+     }
+    },
+    {
+     "raw": "&kp HOME",
+     "tap": {
+      "g": "nav",
+      "cap": "Home",
+      "desc": "Home",
+      "combo": "Home"
+     }
+    },
+    {
+     "raw": "&kp PG_UP",
+     "tap": {
+      "g": "nav",
+      "cap": "PgUp",
+      "desc": "PgUp",
+      "combo": "PgUp"
+     }
+    },
+    {
+     "raw": "&kp F20",
+     "tap": {
+      "g": "wm",
+      "cap": "Prev ws",
+      "desc": "komorebi: previous workspace",
+      "combo": "F20"
+     }
+    },
+    {
+     "raw": "&kp LEFT",
+     "tap": {
+      "g": "nav",
+      "cap": "←",
+      "desc": "←",
+      "combo": "←"
+     }
+    },
+    {
+     "raw": "&kp DOWN",
+     "tap": {
+      "g": "nav",
+      "cap": "↓",
+      "desc": "↓",
+      "combo": "↓"
+     }
+    },
+    {
+     "raw": "&kp UP",
+     "tap": {
+      "g": "nav",
+      "cap": "↑",
+      "desc": "↑",
+      "combo": "↑"
+     }
+    },
+    {
+     "raw": "&kp RIGHT",
+     "tap": {
+      "g": "nav",
+      "cap": "→",
+      "desc": "→",
+      "combo": "→"
+     }
+    },
+    {
+     "raw": "&kp LC(J)",
+     "tap": {
+      "g": "edit",
+      "cap": "Ctrl J",
+      "desc": "Ctrl+J",
+      "combo": "Ctrl+J"
+     }
+    },
+    {
+     "raw": "&kp C_MUTE",
+     "tap": {
+      "g": "media",
+      "cap": "Mute",
+      "desc": "Mute",
+      "combo": "Mute"
+     },
+     "knob": "Turn: volume up / down"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp PSCRN",
+     "tap": {
+      "g": "edit",
+      "cap": "PrtSc",
+      "desc": "Print Screen",
+      "combo": "PrtSc"
+     }
+    },
+    {
+     "raw": "&rgb_ug RGB_SPI",
+     "tap": {
+      "g": "sys",
+      "cap": "RGB fx+",
+      "desc": "Underglow effect speed up"
+     }
+    },
+    {
+     "raw": "&kp COMMA",
+     "tap": {
+      "g": "type",
+      "cap": ",",
+      "desc": ",",
+      "combo": ","
+     }
+    },
+    {
+     "raw": "&kp DOT",
+     "tap": {
+      "g": "type",
+      "cap": ".",
+      "desc": ".",
+      "combo": "."
+     }
+    },
+    {
+     "raw": "&kp END",
+     "tap": {
+      "g": "nav",
+      "cap": "End",
+      "desc": "End",
+      "combo": "End"
+     }
+    },
+    {
+     "raw": "&kp PG_DN",
+     "tap": {
+      "g": "nav",
+      "cap": "PgDn",
+      "desc": "PgDn",
+      "combo": "PgDn"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&kp INS",
+     "tap": {
+      "g": "type",
+      "cap": "Ins",
+      "desc": "Ins",
+      "combo": "Ins"
+     }
+    },
+    {
+     "raw": "&kp DEL",
+     "tap": {
+      "g": "type",
+      "cap": "Del",
+      "desc": "Del",
+      "combo": "Del"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    }
+   ]
+  },
+  {
+   "name": "SYMBOL",
+   "keys": [
+    {
+     "raw": "&kp LC(F19)",
+     "tap": {
+      "g": "wm",
+      "cap": "→ Next ws",
+      "desc": "komorebi: move window to next workspace",
+      "combo": "Ctrl+F19"
+     }
+    },
+    {
+     "raw": "&kp LS(N1)",
+     "tap": {
+      "g": "type",
+      "cap": "!",
+      "desc": "!",
+      "combo": "Shift+1"
+     }
+    },
+    {
+     "raw": "&kp LS(N2)",
+     "tap": {
+      "g": "type",
+      "cap": "@",
+      "desc": "@",
+      "combo": "Shift+2"
+     }
+    },
+    {
+     "raw": "&kp LS(N3)",
+     "tap": {
+      "g": "type",
+      "cap": "#",
+      "desc": "#",
+      "combo": "Shift+3"
+     }
+    },
+    {
+     "raw": "&kp LS(N4)",
+     "tap": {
+      "g": "type",
+      "cap": "$",
+      "desc": "$",
+      "combo": "Shift+4"
+     }
+    },
+    {
+     "raw": "&kp LS(N5)",
+     "tap": {
+      "g": "type",
+      "cap": "%",
+      "desc": "%",
+      "combo": "Shift+5"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp LS(N6)",
+     "tap": {
+      "g": "type",
+      "cap": "^",
+      "desc": "^",
+      "combo": "Shift+6"
+     }
+    },
+    {
+     "raw": "&kp LS(N7)",
+     "tap": {
+      "g": "type",
+      "cap": "&",
+      "desc": "&",
+      "combo": "Shift+7"
+     }
+    },
+    {
+     "raw": "&kp LS(N8)",
+     "tap": {
+      "g": "type",
+      "cap": "*",
+      "desc": "*",
+      "combo": "Shift+8"
+     }
+    },
+    {
+     "raw": "&kp LS(N9)",
+     "tap": {
+      "g": "type",
+      "cap": "(",
+      "desc": "(",
+      "combo": "Shift+9"
+     }
+    },
+    {
+     "raw": "&kp LS(N0)",
+     "tap": {
+      "g": "type",
+      "cap": ")",
+      "desc": ")",
+      "combo": "Shift+0"
+     }
+    },
+    {
+     "raw": "&kp BSPC",
+     "tap": {
+      "g": "type",
+      "cap": "Bksp",
+      "desc": "Bksp",
+      "combo": "Bksp"
+     }
+    },
+    {
+     "raw": "&kp LC(F13)",
+     "tap": {
+      "g": "off",
+      "cap": "^F13",
+      "desc": "Ctrl+F13: nothing uses it",
+      "combo": "Ctrl+F13"
+     }
+    },
+    {
+     "raw": "&kp LC(F14)",
+     "tap": {
+      "g": "wm",
+      "cap": "Move ←",
+      "desc": "komorebi: move window left",
+      "combo": "Ctrl+F14"
+     }
+    },
+    {
+     "raw": "&kp LC(F15)",
+     "tap": {
+      "g": "wm",
+      "cap": "Move ↓",
+      "desc": "komorebi: move window down",
+      "combo": "Ctrl+F15"
+     }
+    },
+    {
+     "raw": "&kp LC(F16)",
+     "tap": {
+      "g": "wm",
+      "cap": "Move ↑",
+      "desc": "komorebi: move window up",
+      "combo": "Ctrl+F16"
+     }
+    },
+    {
+     "raw": "&kp LC(F17)",
+     "tap": {
+      "g": "wm",
+      "cap": "Move →",
+      "desc": "komorebi: move window right",
+      "combo": "Ctrl+F17"
+     }
+    },
+    {
+     "raw": "&kp LC(F18)",
+     "tap": {
+      "g": "wm",
+      "cap": "Promote",
+      "desc": "komorebi: promote window",
+      "combo": "Ctrl+F18"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp MINUS",
+     "tap": {
+      "g": "type",
+      "cap": "-",
+      "desc": "-",
+      "combo": "-"
+     }
+    },
+    {
+     "raw": "&kp LS(EQUAL)",
+     "tap": {
+      "g": "type",
+      "cap": "+",
+      "desc": "+",
+      "combo": "Shift+="
+     }
+    },
+    {
+     "raw": "&kp BSLH",
+     "tap": {
+      "g": "type",
+      "cap": "\\",
+      "desc": "\\",
+      "combo": "\\"
+     }
+    },
+    {
+     "raw": "&kp LBKT",
+     "tap": {
+      "g": "type",
+      "cap": "[",
+      "desc": "[",
+      "combo": "["
+     }
+    },
+    {
+     "raw": "&kp RBKT",
+     "tap": {
+      "g": "type",
+      "cap": "]",
+      "desc": "]",
+      "combo": "]"
+     }
+    },
+    {
+     "raw": "&kp GRAVE",
+     "tap": {
+      "g": "type",
+      "cap": "`",
+      "desc": "`",
+      "combo": "`"
+     }
+    },
+    {
+     "raw": "&kp LC(F20)",
+     "tap": {
+      "g": "wm",
+      "cap": "→ Prev ws",
+      "desc": "komorebi: move window to previous workspace",
+      "combo": "Ctrl+F20"
+     }
+    },
+    {
+     "raw": "&studio_unlock",
+     "tap": {
+      "g": "sys",
+      "cap": "Unlock",
+      "desc": "Unlock ZMK Studio"
+     }
+    },
+    {
+     "raw": "&out OUT_TOG",
+     "tap": {
+      "g": "sys",
+      "cap": "USB/BT",
+      "desc": "Switch output USB ↔ Bluetooth"
+     }
+    },
+    {
+     "raw": "&kp LA(LS(LC(F14)))",
+     "tap": {
+      "g": "tf",
+      "cap": "TF menu",
+      "desc": "TextFix menu",
+      "combo": "Ctrl+Alt+Shift+F14"
+     }
+    },
+    {
+     "raw": "&kp LA(LS(LC(F13)))",
+     "tap": {
+      "g": "tf",
+      "cap": "TF fix",
+      "desc": "TextFix: fix the selected text",
+      "combo": "Ctrl+Alt+Shift+F13"
+     }
+    },
+    {
+     "raw": "&kp F24",
+     "tap": {
+      "g": "wm",
+      "cap": "Monocle",
+      "desc": "komorebi: toggle monocle (full window)",
+      "combo": "F24"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     },
+     "knob": "Turn: volume up / down"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp LS(MINUS)",
+     "tap": {
+      "g": "type",
+      "cap": "_",
+      "desc": "_",
+      "combo": "Shift+-"
+     }
+    },
+    {
+     "raw": "&kp EQUAL",
+     "tap": {
+      "g": "type",
+      "cap": "=",
+      "desc": "=",
+      "combo": "="
+     }
+    },
+    {
+     "raw": "&kp LS(BSLH)",
+     "tap": {
+      "g": "type",
+      "cap": "|",
+      "desc": "|",
+      "combo": "Shift+\\"
+     }
+    },
+    {
+     "raw": "&kp LS(LBKT)",
+     "tap": {
+      "g": "type",
+      "cap": "{",
+      "desc": "{",
+      "combo": "Shift+["
+     }
+    },
+    {
+     "raw": "&kp LS(RBKT)",
+     "tap": {
+      "g": "type",
+      "cap": "}",
+      "desc": "}",
+      "combo": "Shift+]"
+     }
+    },
+    {
+     "raw": "&kp LS(GRAVE)",
+     "tap": {
+      "g": "type",
+      "cap": "~",
+      "desc": "~",
+      "combo": "Shift+`"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&kp SPACE",
+     "tap": {
+      "g": "type",
+      "cap": "Space",
+      "desc": "Space",
+      "combo": "Space"
+     }
+    },
+    {
+     "raw": "&kp RET",
+     "tap": {
+      "g": "type",
+      "cap": "Enter",
+      "desc": "Enter",
+      "combo": "Enter"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Fn",
+   "keys": [
+    {
+     "raw": "&kp LS(F19)",
+     "tap": {
+      "g": "wm",
+      "cap": "Unstack all",
+      "desc": "komorebi: unstack all",
+      "combo": "Shift+F19"
+     }
+    },
+    {
+     "raw": "&kp F1",
+     "tap": {
+      "g": "edit",
+      "cap": "F1",
+      "desc": "F1",
+      "combo": "F1"
+     }
+    },
+    {
+     "raw": "&kp F2",
+     "tap": {
+      "g": "edit",
+      "cap": "F2",
+      "desc": "F2",
+      "combo": "F2"
+     }
+    },
+    {
+     "raw": "&kp F3",
+     "tap": {
+      "g": "edit",
+      "cap": "F3",
+      "desc": "F3",
+      "combo": "F3"
+     }
+    },
+    {
+     "raw": "&kp F4",
+     "tap": {
+      "g": "edit",
+      "cap": "F4",
+      "desc": "F4",
+      "combo": "F4"
+     }
+    },
+    {
+     "raw": "&kp F5",
+     "tap": {
+      "g": "edit",
+      "cap": "F5",
+      "desc": "F5",
+      "combo": "F5"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp F6",
+     "tap": {
+      "g": "edit",
+      "cap": "F6",
+      "desc": "F6",
+      "combo": "F6"
+     }
+    },
+    {
+     "raw": "&kp F7",
+     "tap": {
+      "g": "edit",
+      "cap": "F7",
+      "desc": "F7",
+      "combo": "F7"
+     }
+    },
+    {
+     "raw": "&kp F8",
+     "tap": {
+      "g": "edit",
+      "cap": "F8",
+      "desc": "F8",
+      "combo": "F8"
+     }
+    },
+    {
+     "raw": "&kp F9",
+     "tap": {
+      "g": "edit",
+      "cap": "F9",
+      "desc": "F9",
+      "combo": "F9"
+     }
+    },
+    {
+     "raw": "&kp F10",
+     "tap": {
+      "g": "edit",
+      "cap": "F10",
+      "desc": "F10",
+      "combo": "F10"
+     }
+    },
+    {
+     "raw": "&kp F11",
+     "tap": {
+      "g": "edit",
+      "cap": "F11",
+      "desc": "F11",
+      "combo": "F11"
+     }
+    },
+    {
+     "raw": "&kp LS(F13)",
+     "tap": {
+      "g": "wm",
+      "cap": "Unstack",
+      "desc": "komorebi: unstack",
+      "combo": "Shift+F13"
+     }
+    },
+    {
+     "raw": "&kp LS(F14)",
+     "tap": {
+      "g": "wm",
+      "cap": "Wider",
+      "desc": "komorebi: resize, horizontal increase",
+      "combo": "Shift+F14"
+     }
+    },
+    {
+     "raw": "&kp LS(F15)",
+     "tap": {
+      "g": "wm",
+      "cap": "Taller",
+      "desc": "komorebi: resize, vertical increase",
+      "combo": "Shift+F15"
+     }
+    },
+    {
+     "raw": "&kp LS(F16)",
+     "tap": {
+      "g": "wm",
+      "cap": "Shorter",
+      "desc": "komorebi: resize, vertical decrease",
+      "combo": "Shift+F16"
+     }
+    },
+    {
+     "raw": "&kp LS(F17)",
+     "tap": {
+      "g": "wm",
+      "cap": "Narrower",
+      "desc": "komorebi: resize, horizontal decrease",
+      "combo": "Shift+F17"
+     }
+    },
+    {
+     "raw": "&kp LS(F18)",
+     "tap": {
+      "g": "wm",
+      "cap": "Cycle stack",
+      "desc": "komorebi: cycle stack next",
+      "combo": "Shift+F18"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp LEFT",
+     "tap": {
+      "g": "nav",
+      "cap": "←",
+      "desc": "←",
+      "combo": "←"
+     }
+    },
+    {
+     "raw": "&kp DOWN",
+     "tap": {
+      "g": "nav",
+      "cap": "↓",
+      "desc": "↓",
+      "combo": "↓"
+     }
+    },
+    {
+     "raw": "&kp UP",
+     "tap": {
+      "g": "nav",
+      "cap": "↑",
+      "desc": "↑",
+      "combo": "↑"
+     }
+    },
+    {
+     "raw": "&kp RIGHT",
+     "tap": {
+      "g": "nav",
+      "cap": "→",
+      "desc": "→",
+      "combo": "→"
+     }
+    },
+    {
+     "raw": "&kp PSCRN",
+     "tap": {
+      "g": "edit",
+      "cap": "PrtSc",
+      "desc": "Print Screen",
+      "combo": "PrtSc"
+     }
+    },
+    {
+     "raw": "&kp F12",
+     "tap": {
+      "g": "edit",
+      "cap": "F12",
+      "desc": "F12",
+      "combo": "F12"
+     }
+    },
+    {
+     "raw": "&kp LS(F20)",
+     "tap": {
+      "g": "wm",
+      "cap": "Stack all",
+      "desc": "komorebi: stack all",
+      "combo": "Shift+F20"
+     }
+    },
+    {
+     "raw": "&bootloader",
+     "tap": {
+      "g": "sys",
+      "cap": "Boot",
+      "desc": "Bootloader: this half shows up as a USB drive for flashing"
+     }
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Nothing"
+     },
+     "broken": false
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Nothing"
+     },
+     "broken": false
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Nothing"
+     },
+     "broken": false
+    },
+    {
+     "raw": "&kp F24",
+     "tap": {
+      "g": "wm",
+      "cap": "Monocle",
+      "desc": "komorebi: toggle monocle (full window)",
+      "combo": "F24"
+     }
+    },
+    {
+     "raw": "&kp C_MUTE",
+     "tap": {
+      "g": "media",
+      "cap": "Mute",
+      "desc": "Mute",
+      "combo": "Mute"
+     },
+     "knob": "Turn: volume up / down"
+    },
+    {
+     "raw": "&none",
+     "tap": {
+      "g": "off",
+      "cap": "",
+      "desc": "Does not work (broken joystick)"
+     },
+     "broken": true
+    },
+    {
+     "raw": "&kp HOME",
+     "tap": {
+      "g": "nav",
+      "cap": "Home",
+      "desc": "Home",
+      "combo": "Home"
+     }
+    },
+    {
+     "raw": "&kp PG_DN",
+     "tap": {
+      "g": "nav",
+      "cap": "PgDn",
+      "desc": "PgDn",
+      "combo": "PgDn"
+     }
+    },
+    {
+     "raw": "&kp PG_UP",
+     "tap": {
+      "g": "nav",
+      "cap": "PgUp",
+      "desc": "PgUp",
+      "combo": "PgUp"
+     }
+    },
+    {
+     "raw": "&kp END",
+     "tap": {
+      "g": "nav",
+      "cap": "End",
+      "desc": "End",
+      "combo": "End"
+     }
+    },
+    {
+     "raw": "&bootloader",
+     "tap": {
+      "g": "sys",
+      "cap": "Boot",
+      "desc": "Bootloader: this half shows up as a USB drive for flashing"
+     }
+    },
+    {
+     "raw": "&kp PAUSE_BREAK",
+     "tap": {
+      "g": "type",
+      "cap": "Pause",
+      "desc": "Pause",
+      "combo": "Pause"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    },
+    {
+     "raw": "&trans",
+     "tap": {
+      "g": "trans",
+      "cap": "",
+      "desc": "Same as QWERTY"
+     }
+    }
+   ]
+  }
+ ],
+ "posName": [
+  "Esc key",
+  "Q key",
+  "W key",
+  "E key",
+  "R key",
+  "T key",
+  "joystick",
+  "Y key",
+  "U key",
+  "I key",
+  "O key",
+  "P key",
+  "Bksp key",
+  "Tab key",
+  "A key",
+  "S key",
+  "D key",
+  "F key",
+  "G key",
+  "joystick",
+  "joystick",
+  "joystick",
+  "H key",
+  "J key",
+  "K key",
+  "L key",
+  "; key",
+  "' key",
+  "\\ key",
+  "Z key",
+  "X key",
+  "C key",
+  "V key",
+  "B key",
+  "knob press",
+  "joystick",
+  "N key",
+  "M key",
+  ", key",
+  ". key",
+  "/ key",
+  "Del key",
+  "left thumb, outer",
+  "left thumb, middle",
+  "left thumb, inner",
+  "right thumb, inner",
+  "right thumb, middle",
+  "right thumb, outer"
+ ],
+ "holdTaps": {
+  "hml": {
+   "name": "Hold-tap left hand",
+   "flavor": "tap-preferred",
+   "term": 250,
+   "quick": 175,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hmr": {
+   "name": "Hold-tap right hand",
+   "flavor": "tap-preferred",
+   "term": 250,
+   "quick": 175,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hlp": {
+   "name": "Hold-tap left pinky",
+   "flavor": "tap-preferred",
+   "term": 300,
+   "quick": 175,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hrp": {
+   "name": "Hold-tap right pinky",
+   "flavor": "tap-preferred",
+   "term": 300,
+   "quick": 175,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hlg": {
+   "name": "Hold-tap left slow (G)",
+   "flavor": "tap-preferred",
+   "term": 400,
+   "quick": 175,
+   "idle": 150,
+   "onRelease": true
+  }
+ },
+ "knob": 34
+}

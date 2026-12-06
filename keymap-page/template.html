@@ -13,8 +13,7 @@
    COLOUR graphite case, light caps; one hue per job (blue mods, green shortcuts, violet komorebi, orange TextFix, teal navigation)
    TYPE IBM Plex Sans for legends and text, Plex Mono only for raw bindings
    LAYOUT title and firmware status, layer tabs, board full width, legend chips, key detail; then jobs as tables, two columns on a laptop */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#e9ebee);--soft:light-dark(#5b616b,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--panel:light-dark(#f5f6f8,#1a1d22);--case:light-dark(#23262d,#0b0c0e);--cap:light-dark(#f7f7f4,#e6e7e3);--capink:#1b1d21;
---type:#c9ccd2;--mod:#2f6fde;--edit:#15a05a;--wm:#7b4fd6;--tf:#ea7317;--nav:#0b9ab3;--layer:#d8a200;--media:#d33f87;--sys:#d23b3b;--off:#7d838d;--trans:#7d838d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#e9ebee);--soft:light-dark(#5b616b,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--panel:light-dark(#f5f6f8,#1a1d22);--case:light-dark(#23262d,#0b0c0e);--cap:light-dark(#f7f7f4,#e6e7e3);--capink:#1b1d21;--warn:#d8a200;--focus:#0b9ab3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
@@ -26,12 +25,12 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px}
 .status{color:var(--soft);margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .status b{color:var(--ink);font-weight:600}
 code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
-.pending{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--layer) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--layer) 50%,var(--bg))}
+.pending{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--warn) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--warn) 50%,var(--bg))}
 .pending ul{margin:6px 0 0;padding-left:20px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
 .tab{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .board{background:var(--case);border-radius:22px;padding:18px;overflow-x:auto}
 .board svg{display:block;width:100%;min-width:900px;height:auto}
 .cap rect.k{fill:var(--cap);stroke:#00000022;stroke-width:2}
@@ -96,7 +95,8 @@ td.how{white-space:nowrap;color:var(--soft)}
 {
 const D = /*DATA*/null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const G = D.groups;
+const G = Object.fromEntries(D.groups.map(g => [g.id, g]));
+D.groups.forEach(g => document.documentElement.style.setProperty('--g-' + g.id, g.color));
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 let layer = 0, sel = null;
 let hidden;
@@ -117,16 +117,16 @@ const groupsOf = k => [k.tap?.g, k.hold?.g].filter(Boolean);
 const counts = {};
 D.layers.forEach(l => l.keys.forEach(k => new Set(groupsOf(k)).forEach(g => counts[g] = (counts[g] || 0) + 1)));
 const legend = document.getElementById('legend');
-legend.innerHTML = `<button class="chip all" id="all" aria-pressed="true">All</button>` + Object.entries(G).map(([g, [n]]) => `<button class="chip" data-g="${g}" aria-pressed="false"><i style="background:var(--${g})"></i>${esc(n)} <span>${counts[g] || 0}</span></button>`).join('');
+legend.innerHTML = `<button class="chip all" id="all" aria-pressed="true">All</button>` + D.groups.map(g => `<button class="chip" data-g="${esc(g.id)}" aria-pressed="false"><i style="background:var(--g-${g.id})"></i>${esc(g.name)} <span>${counts[g.id] || 0}</span></button>`).join('');
 legend.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return;
-  if (c.id === 'all') { hidden = hidden.size ? new Set() : new Set(Object.keys(G)); save(); draw(); return; }
+  if (c.id === 'all') { hidden = hidden.size ? new Set() : new Set(D.groups.map(g => g.id)); save(); draw(); return; }
   const g = c.dataset.g; hidden.has(g) ? hidden.delete(g) : hidden.add(g); save(); draw(); });
 
 // geometry
 const L = D.layout;
 const xs = L.map(k => k[0]), ys = L.map(k => k[1]);
 const VB = `-20 -20 ${Math.max(...xs) + 140} ${Math.max(...ys) + 175}`;
-const tint = g => g === 'type' || g === 'trans' ? 'var(--cap)' : `color-mix(in srgb,var(--${g}) 24%,var(--cap))`;
+const tint = g => !g || G[g]?.plain_cap ? 'var(--cap)' : `color-mix(in srgb,var(--g-${g}) 24%,var(--cap))`;
 const fit = (s, max, w) => Math.min(max, Math.floor(w / Math.max(1, [...String(s)].length) * 1.75));
 
 function capSvg(k, p) {
@@ -134,12 +134,13 @@ function capSvg(k, p) {
   const tf = r ? `rotate(${r / 100} ${rx} ${ry}) ` : '';
   const dim = '';
   const t = k.tap, h = k.hold && !hidden.has(k.hold.g) ? k.hold : null;
-  const tOff = hidden.has(t.g) || (t.g === 'trans' && hidden.has('type'));
-  let inner = `<rect class="k" x="4" y="4" width="92" height="92" rx="12" style="fill:${k.broken ? 'url(#hatch)' : tOff ? 'var(--cap)' : tint(t.g)}"${t.g === 'trans' ? ' stroke-dasharray="6 6"' : ''}/>`;
+  const trans = t.kind === 'trans';
+  const tOff = hidden.has(t.g) || (trans && hidden.has(D.transparent.hides_with));
+  let inner = `<rect class="k" x="4" y="4" width="92" height="92" rx="12" style="fill:${k.broken ? 'url(#hatch)' : tOff ? 'var(--cap)' : tint(t.g)}"${trans ? ' stroke-dasharray="6 6"' : ''}/>`;
   if (p === D.knob) inner += `<circle class="knob" cx="50" cy="50" r="40"/>`;
-  if (t.g === 'trans') inner += `<text class="t" x="50" y="58" font-size="26" style="fill:#9aa0a8">▽</text>`;
+  if (trans) inner += `<text class="t" x="50" y="58" font-size="26" style="fill:#9aa0a8">▽</text>`;
   else if (t.cap) inner += `<text class="t" x="50" y="${h ? 46 : 60}" font-size="${fit(t.cap, 30, 84)}"${tOff ? ' style="fill:#b4b8bf"' : ''}>${esc(t.cap)}</text>`;
-  if (h) inner += `<rect x="10" y="62" width="80" height="27" rx="7" style="fill:var(--${h.g})"/><text class="h" x="50" y="81" font-size="${fit(h.cap, 18, 74)}">${esc(h.cap)}</text>`;
+  if (h) inner += `<rect x="10" y="62" width="80" height="27" rx="7" style="fill:var(--g-${h.g})"/><text class="h" x="50" y="81" font-size="${fit(h.cap, 18, 74)}">${esc(h.cap)}</text>`;
   return `<g class="cap${dim}${sel === p ? ' sel' : ''}" data-p="${p}" transform="${tf}translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc((t.desc || '') + (h ? ', hold: ' + h.desc : ''))}">${inner}</g>`;
 }
 const board = document.getElementById('board');
@@ -150,7 +151,7 @@ function detail() {
   const el = document.getElementById('detail');
   if (sel === null) { el.innerHTML = ''; return; }
   const k = D.layers[layer].keys[sel];
-  const tap = k.tap.g === 'trans' ? D.layers[0].keys[sel].tap.desc + ' (from QWERTY)' : k.tap.desc;
+  const tap = k.tap.kind === 'trans' ? `${D.layers[0].keys[sel].tap.desc} (from ${D.layers[0].name})` : k.tap.desc || '–';
   el.innerHTML = `<div><p class="lbl">${esc(D.layers[layer].name)} · ${esc(D.posName[sel])}</p><p class="val">Tap: ${esc(tap)}${k.knob ? `<small>${esc(k.knob)}</small>` : ''}</p></div>
   <div><p class="lbl">Hold</p><p class="val">${k.hold ? esc(k.hold.desc) + (k.hold.ms ? `<small>after ${k.hold.ms} ms</small>` : '') : '–'}</p></div>
   <div><p class="lbl">Binding (position ${sel})</p><p class="val"><code>${esc(k.raw)}</code></p></div>`;
@@ -170,11 +171,11 @@ function draw() {
 // tables by group
 const rows = {};
 D.layers.forEach((l, li) => l.keys.forEach((k, p) => {
-  if (k.tap && !['trans'].includes(k.tap.g) && !(k.tap.g === 'type' && li === 0 && !k.hold)) (rows[k.tap.g] ||= []).push([l.name, D.posName[p], 'Tap', k.tap.desc, li, p]);
+  if (k.tap && k.tap.g && !(G[k.tap.g]?.skip_base_taps && li === 0 && !k.hold)) (rows[k.tap.g] ||= []).push([l.name, D.posName[p], 'Tap', k.tap.desc, li, p]);
   if (k.hold) (rows[k.hold.g] ||= []).push([l.name, D.posName[p], `Hold${k.hold.ms ? ' ' + k.hold.ms + ' ms' : ''}`, k.hold.desc, li, p]);
 }));
-document.getElementById('groups').innerHTML = Object.entries(G).filter(([g]) => rows[g]).map(([g, [n, about]]) =>
-  `<div class="grp" id="g-${g}" data-g="${g}"><h3><i style="background:var(--${g})"></i>${esc(n)}</h3>
+document.getElementById('groups').innerHTML = D.groups.filter(g => rows[g.id]).map(({ id: g, name: n }) =>
+  `<div class="grp" id="g-${esc(g)}" data-g="${esc(g)}"><h3><i style="background:var(--g-${g})"></i>${esc(n)}</h3>
   <table class="stack"><thead><tr><th>Layer</th><th>Key</th><th>How</th><th>Does</th></tr></thead><tbody>${rows[g].map(r => `<tr tabindex="0" data-li="${r[4]}" data-p="${r[5]}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="how">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`).join('');
 
 const pick = tr => { sel = +tr.dataset.p; const name = slug(D.layers[+tr.dataset.li].name); if (location.hash.slice(1) !== name) location.hash = name; else draw(); board.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };

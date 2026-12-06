@@ -6,5 +6,15 @@ on:
       - "keymap-drawer/**"
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: keymap.toml is valid and config/eyelash_corne.keymap is up to date
+        run: python3 keymap-gen/generate.py --check
+      - name: Generator tests
+        run: python3 -m unittest discover keymap-gen
+
   build:
+    needs: check
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0

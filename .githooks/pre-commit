@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuse a commit when keymap.toml is invalid or config/eyelash_corne.keymap is not what it generates.
+# Enabled with: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if command -v python >/dev/null 2>&1; then PY=python; else PY=python3; fi
+exec "$PY" keymap-gen/generate.py --check
