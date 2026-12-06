@@ -109,7 +109,7 @@ const THUMB = { 42: 'left thumb, outer', 43: 'left thumb, middle', 44: 'left thu
 const posName = data[0].keys.map((k, p) => THUMB[p] || (p === KNOB ? 'knob press' : BROKEN.has(p) ? 'joystick' : `${k.tap.cap || '?'} key`));
 
 const head = git('rev-parse --short HEAD');
-const pending = head === flashed ? [] : git(`log --format=%h·%s ${flashed}..HEAD`).split('\n').filter(Boolean);
+const pending = head === flashed ? [] : git(`log --format=%h·%s ${flashed}..HEAD -- config boards build.yaml`).split('\n').filter(Boolean);
 const now = new Date();
 const out = {
   layers: data, layout: layout.keys, groups: usage.groups, holdTaps, posName, knob: KNOB,
