@@ -116,7 +116,7 @@
             bindings = <
 &kp LS(F19)  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5    &mmv MOVE_UP    &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11
 &kp LS(F13)  &kp LS(F14)  &kp LS(F15)  &kp LS(F16)  &kp LS(F17)  &kp LS(F18)    &mmv MOVE_LEFT  &mkp LCLK  &mmv MOVE_RIGHT    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp PSCRN  &kp F12
-&kp LS(F20)  &none  &none  &none  &none  &kp F24    &kp C_MUTE  &mmv MOVE_DOWN    &none  &none  &none  &none  &none  &kp PAUSE
+&kp LS(F20)  &none  &none  &none  &none  &kp F24    &kp C_MUTE  &mmv MOVE_DOWN    &none  &none  &none  &none  &none  &kp PAUSE_BREAK
 &trans  &trans  &trans    &trans  &trans  &trans
             >;
 
