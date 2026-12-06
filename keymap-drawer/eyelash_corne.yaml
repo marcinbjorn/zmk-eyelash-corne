@@ -30,7 +30,7 @@ layers:
   - {t: ;, h: RGUI, s: ':'}
   - {t: '''', s: '"'}
   - {t: \, s: '|'}
-  - Z
+  - {t: Z, h: Ctl+Z}
   - {t: X, h: Ctl+X}
   - {t: C, h: Ctl+C}
   - {t: V, h: V}
@@ -121,13 +121,13 @@ layers:
   - $$mdi:arrow-left-bold$$
   - $$mdi:mouse-left-click-outline$$
   - $$mdi:arrow-right-bold$$
-  - {t: '-', s: _}
+  - '&key_repeat'
   - {t: Sft+=, s: Sft++}
   - {t: \, s: '|'}
   - {t: '[', s: '{'}
   - {t: ']', s: '}'}
   - {t: '`', s: '~'}
-  - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
+  - $$mdi:progress-download$$
   - '&studio_unlock'
   - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
   - Meh+F14
@@ -140,7 +140,7 @@ layers:
   - {t: Sft+\, s: Sft+|}
   - {t: 'Sft+[', s: 'Sft+{'}
   - {t: 'Sft+]', s: 'Sft+}'}
-  - {t: Sft+`, s: Sft+~}
+  - $$mdi:progress-download$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {type: held}
   - $$mdi:keyboard-space$$
