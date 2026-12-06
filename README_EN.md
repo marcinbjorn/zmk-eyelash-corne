@@ -32,7 +32,7 @@ The keyboard now supports key remapping via DYA STUDIO. Chinese users should con
 `keymap.toml` is the only file to edit. `config/eyelash_corne.keymap` is generated from it.
 
 1. Edit `keymap.toml`.
-2. Run `python keymap-gen/generate.py` (writes the `.keymap` and `keymap-page/out/index.html`).
+2. Run `python keymap-gen/generate.py` (lines up the grids in `keymap.toml`, writes the `.keymap` and `keymap-page/out/index.html`).
 3. Commit both `keymap.toml` and `config/eyelash_corne.keymap`.
 4. Push; GitHub Actions checks the files and builds the firmware.
 5. Flash the left half only.

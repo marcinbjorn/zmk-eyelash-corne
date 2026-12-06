@@ -14,24 +14,13 @@ class CellError(ValueError):
 
 
 def grid_rows(text):
-    """Return a list of rows; each row is a list of (cell_text, wide_gap_before)."""
+    """Return a list of rows; each row is a list of cell texts. Spacing does not matter."""
     rows = []
     for line in text.splitlines():
         s = line.strip()
         if not s or s.startswith('#'):
             continue
-        parts = re.split(r'(\s+)', s)
-        row = []
-        wide = False
-        for p in parts:
-            if not p:
-                continue
-            if p.isspace():
-                wide = len(p) >= 3
-            else:
-                row.append((p, wide))
-                wide = False
-        rows.append(row)
+        rows.append(s.split())
     return rows
 
 

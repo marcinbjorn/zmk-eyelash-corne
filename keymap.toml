@@ -5,7 +5,7 @@
 #   A cell is a key (Q, LC(T), LA(LS(LC(F14)))) or a behaviour: name or name(arg,arg).
 #   No spaces inside a cell. "--" = nothing (none), "__" = same as the layer below (trans).
 #   Layers in lt() / mo() are named, not numbered. Lines starting with # are comments.
-#   3 or more spaces between cells keep the gap between the board halves in the .keymap.
+#   Spacing is free: generate.py lines the grids up like the board (only that: --format).
 # Page: [sends] says what a key or shortcut does on the PC; [meanings] covers the other behaviours.
 
 [board]
@@ -17,38 +17,38 @@ layout = "keymap-page/layout.json"
 [[layers]]
 name = "QWERTY"
 keys = '''
-gresc  Q  W  E  R  hml(LC(T),T)   --   Y  U  I  O  P  BSPC
-TAB  hlp(LGUI,A)  hml(LALT,S)  hml(LSHFT,D)  hml(LCTRL,F)  hlg(0,G)   --  --  --   H  hmr(RCTRL,J)  hmr(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
-BSLH  hml(LC(Z),Z)  hml(LC(X),X)  hml(LC(C),C)  hml(LG(V),V)  hml(LC(B),B)   C_MUTE  --   N  M  COMMA  DOT  FSLH  DEL
+gresc    Q              W             E                R                hml(LC(T),T)                    --         Y          U                I             O            P               BSPC
+TAB      hlp(LGUI,A)    hml(LALT,S)   hml(LSHFT,D)     hml(LCTRL,F)     hlg(0,G)                    --  --  --     H          hmr(RCTRL,J)     hmr(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
+BSLH     hml(LC(Z),Z)   hml(LC(X),X)  hml(LC(C),C)     hml(LG(V),V)     hml(LC(B),B)     C_MUTE         --         N          M                COMMA         DOT          FSLH            DEL
 # thumbs: left outer, middle, inner | right inner, middle, outer
-lt(Fn,ESC)  lt(SYMBOL,BSPC)  lt(NUMBER,SPACE)   lt(NUMBER,RET)  lt(SYMBOL,DEL)  mo(Fn)
+lt(Fn,ESC)  lt(SYMBOL,BSPC)  lt(NUMBER,SPACE)     lt(NUMBER,RET)  lt(SYMBOL,DEL)  mo(Fn)
 '''
 
 [[layers]]
 name = "NUMBER"
 keys = '''
-F19  N1  N2  N3  N4  N5   --   N6  N7  N8  N9  N0  BSPC
-F13  F14  F15  F16  F17  F18   --  --  --   LC(N)  PSCRN  caps_word  key_repeat  HOME  PG_UP
-F20  LEFT  DOWN  UP  RIGHT  LC(J)   C_MUTE  --   PSCRN  rgb_ug(RGB_SPI)  COMMA  DOT  END  PG_DN
-__  __  __   INS  DEL  __
+F19      N1             N2            N3               N4               N5                              --         N6         N7               N8            N9           N0              BSPC
+F13      F14            F15           F16              F17              F18                         --  --  --     LC(N)      PSCRN            caps_word     key_repeat   HOME            PG_UP
+F20      LEFT           DOWN          UP               RIGHT            LC(J)            C_MUTE         --         PSCRN      rgb_ug(RGB_SPI)  COMMA         DOT          END             PG_DN
+__          __               __                   INS             DEL             __
 '''
 
 [[layers]]
 name = "SYMBOL"
 keys = '''
-LC(F19)  LS(N1)  LS(N2)  LS(N3)  LS(N4)  LS(N5)   --   LS(N6)  LS(N7)  LS(N8)  LS(N9)  LS(N0)  BSPC
-LC(F13)  LC(F14)  LC(F15)  LC(F16)  LC(F17)  LC(F18)   --  --  --   MINUS  LS(EQUAL)  BSLH  LBKT  RBKT  GRAVE
-LC(F20)  studio_unlock  out(OUT_TOG)  LA(LS(LC(F14)))  LA(LS(LC(F13)))  F24   __  --   LS(MINUS)  EQUAL  LS(BSLH)  LS(LBKT)  LS(RBKT)  LS(GRAVE)
-__  __  SPACE   RET  __  __
+LC(F19)  LS(N1)         LS(N2)        LS(N3)           LS(N4)           LS(N5)                          --         LS(N6)     LS(N7)           LS(N8)        LS(N9)       LS(N0)          BSPC
+LC(F13)  LC(F14)        LC(F15)       LC(F16)          LC(F17)          LC(F18)                     --  --  --     MINUS      LS(EQUAL)        BSLH          LBKT         RBKT            GRAVE
+LC(F20)  studio_unlock  out(OUT_TOG)  LA(LS(LC(F14)))  LA(LS(LC(F13)))  F24              __             --         LS(MINUS)  EQUAL            LS(BSLH)      LS(LBKT)     LS(RBKT)        LS(GRAVE)
+__          __               SPACE                RET             __              __
 '''
 
 [[layers]]
 name = "Fn"
 keys = '''
-LS(F19)  F1  F2  F3  F4  F5   --   F6  F7  F8  F9  F10  F11
-LS(F13)  LS(F14)  LS(F15)  LS(F16)  LS(F17)  LS(F18)   --  --  --   LEFT  DOWN  UP  RIGHT  PSCRN  F12
-LS(F20)  bootloader  --  --  --  F24   C_MUTE  --   HOME  PG_DN  PG_UP  END  bootloader  PAUSE_BREAK
-__  __  __   __  __  __
+LS(F19)  F1             F2            F3               F4               F5                              --         F6         F7               F8            F9           F10             F11
+LS(F13)  LS(F14)        LS(F15)       LS(F16)          LS(F17)          LS(F18)                     --  --  --     LEFT       DOWN             UP            RIGHT        PSCRN           F12
+LS(F20)  bootloader     --            --               --               F24              C_MUTE         --         HOME       PG_DN            PG_UP         END          bootloader      PAUSE_BREAK
+__          __               __                   __              __              __
 '''
 
 [alias]

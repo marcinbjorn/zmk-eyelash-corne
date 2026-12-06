@@ -10,6 +10,8 @@ sys.path.insert(0, HERE)
 
 import config  # noqa: E402
 import dts  # noqa: E402
+import fmt  # noqa: E402
+import generate  # noqa: E402
 import page  # noqa: E402
 
 REPO = os.path.dirname(HERE)
@@ -22,6 +24,8 @@ def read(path):
 
 
 SOURCE = read(os.path.join(REPO, 'keymap.toml'))
+# the source with runs of spaces shortened to two, so tests can name cells as "F19  N1  N2"
+COMPACT = re.sub(' {2,}', '  ', SOURCE)
 
 
 def semantic(text):
@@ -84,10 +88,41 @@ class Generated(unittest.TestCase):
         self.assertTrue(all(re.match(r'#[0-9a-f]{6}$', g['color']) for g in got['groups']))
 
 
+class Formatting(unittest.TestCase):
+    def test_source_is_formatted(self):
+        self.assertEqual(fmt.format_text(SOURCE, REPO), SOURCE)
+
+    def test_idempotent(self):
+        once = fmt.format_text(COMPACT, REPO)
+        self.assertNotEqual(once, COMPACT)
+        self.assertEqual(fmt.format_text(once, REPO), once)
+
+    def test_only_grids_change(self):
+        once = fmt.format_text(COMPACT, REPO)
+        outside = re.compile(r"keys\s*=\s*'''.*?'''", re.S)
+        self.assertEqual(outside.sub('', once), outside.sub('', COMPACT))
+        self.assertIn('# thumbs: left outer, middle, inner | right inner, middle, outer\n', once)
+
+    def test_misaligned_grid_fails_check(self):
+        bad = SOURCE.replace('gresc    Q', 'gresc Q', 1)
+        self.assertNotEqual(bad, SOURCE)
+        problems = generate.check(bad)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn('the grids are not lined up', problems[0])
+        self.assertIn('python keymap-gen/generate.py', problems[0])
+        self.assertEqual(generate.check(SOURCE), [])
+
+    def test_aligned_and_compact_parse_the_same(self):
+        a, b = config.parse(SOURCE, REPO), config.parse(COMPACT, REPO)
+        self.assertEqual([[x.binding() for x in l] for l in a.layers], [[x.binding() for x in l] for l in b.layers])
+        # .keymap gaps come from layout.json, not from the spacing in keymap.toml
+        self.assertEqual([dts.layer_rows(a, l) for l in a.layers], [dts.layer_rows(b, l) for l in b.layers])
+
+
 class Validation(unittest.TestCase):
     def errors(self, old, new, count=1):
-        self.assertIn(old, SOURCE)
-        text = SOURCE.replace(old, new, count)
+        self.assertIn(old, COMPACT)
+        text = COMPACT.replace(old, new, count)
         with self.assertRaises(config.ConfigError) as cm:
             config.parse(text, REPO)
         return '\n'.join(cm.exception.errors)
@@ -105,7 +140,7 @@ class Validation(unittest.TestCase):
         self.assertError('rows = [13, 15, 14, 6]', 'rows = [13, 15, 14, 7]', 'add up to 49 keys', 'has 48 keys')
 
     def test_wrong_row_count(self):
-        self.assertError('__  __  __   __  __  __\n', '', 'layer Fn: expected 4 rows, found 3')
+        self.assertError('__  __  __  __  __  __\n', '', 'layer Fn: expected 4 rows, found 3')
 
     def test_wrong_cells_per_row(self):
         self.assertError('F19  N1  N2', 'F19  N1  N1  N2', 'layer NUMBER, row 1: expected 13 keys, found 14')
@@ -164,7 +199,7 @@ class Validation(unittest.TestCase):
         self.assertError('color = "#d33f87"', 'color = "pink"', "[groups] media: color 'pink' is not #rrggbb")
 
     def test_broken_position_not_none(self):
-        self.assertError('hml(LC(T),T)   --', 'hml(LC(T),T)   Q', 'layer QWERTY, row 1, key 7 (position 6): "Q"',
+        self.assertError('hml(LC(T),T)  --', 'hml(LC(T),T)  Q', 'layer QWERTY, row 1, key 7 (position 6): "Q"',
                          'broken position')
 
     def test_holdtap_unknown_set(self):
@@ -234,7 +269,7 @@ class Validation(unittest.TestCase):
 
     def test_all_errors_reported_together(self):
         msg = self.errors('F19  N1  N2', 'F19  XYZ  N2')
-        text = SOURCE.replace('F19  N1  N2', 'F19  XYZ  N2').replace('knob = 34', 'knob = 99')
+        text = COMPACT.replace('F19  N1  N2', 'F19  XYZ  N2').replace('knob = 34', 'knob = 99')
         with self.assertRaises(config.ConfigError) as cm:
             config.parse(text, REPO)
         self.assertEqual(len(cm.exception.errors), 2, cm.exception.errors)

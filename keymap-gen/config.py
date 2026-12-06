@@ -447,9 +447,9 @@ class Validator:
         out = []
         pos = 0
         for r, row in enumerate(rows, start=1):
-            for col, (text_, wide) in enumerate(row, start=1):
+            for col, text_ in enumerate(row, start=1):
                 where = f'layer {lname}, row {r}, key {col} (position {pos})'
-                out.append(self.cell(c, li, lname, r, col, pos, text_, wide, where))
+                out.append(self.cell(c, li, lname, r, col, pos, text_, where))
                 pos += 1
         for p in c.broken:
             cell = out[p]
@@ -457,9 +457,9 @@ class Validator:
                 self.err(f'{cell.where}: "{cell.raw}" is on a broken position; it must be {c.broken_binding}')
         return out
 
-    def cell(self, c, li, lname, r, col, pos, raw, wide, where):
+    def cell(self, c, li, lname, r, col, pos, raw, where):
         text = c.alias.get(raw, raw)
-        cell = Cell(layer=lname, li=li, row=r, col=col, pos=pos, raw=raw, text=text, wide=wide,
+        cell = Cell(layer=lname, li=li, row=r, col=col, pos=pos, raw=raw, text=text,
                     where=where, name=None, args=[], holdtap=False)
         try:
             name, args = split_call(text)
