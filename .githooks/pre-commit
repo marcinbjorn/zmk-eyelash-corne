@@ -2,5 +2,7 @@
 # Refuse a commit when keymap.toml is invalid or config/eyelash_corne.keymap is not what it generates.
 # Enabled with: git config core.hooksPath .githooks
 cd "$(git rev-parse --show-toplevel)" || exit 1
+# --check reads the working tree, so both files must be staged as they are on disk
+git diff --quiet -- keymap.toml config/eyelash_corne.keymap || { echo "keymap: stage both keymap.toml and config/eyelash_corne.keymap"; exit 1; }
 if command -v python >/dev/null 2>&1; then PY=python; else PY=python3; fi
 exec "$PY" keymap-gen/generate.py --check

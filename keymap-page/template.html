@@ -141,7 +141,7 @@ function capSvg(k, p) {
   if (trans) inner += `<text class="t" x="50" y="58" font-size="26" style="fill:#9aa0a8">▽</text>`;
   else if (t.cap) inner += `<text class="t" x="50" y="${h ? 46 : 60}" font-size="${fit(t.cap, 30, 84)}"${tOff ? ' style="fill:#b4b8bf"' : ''}>${esc(t.cap)}</text>`;
   if (h) inner += `<rect x="10" y="62" width="80" height="27" rx="7" style="fill:var(--g-${h.g})"/><text class="h" x="50" y="81" font-size="${fit(h.cap, 18, 74)}">${esc(h.cap)}</text>`;
-  return `<g class="cap${dim}${sel === p ? ' sel' : ''}" data-p="${p}" transform="${tf}translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc((t.desc || '') + (h ? ', hold: ' + h.desc : ''))}">${inner}</g>`;
+  return `<g class="cap${dim}${sel === p ? ' sel' : ''}" data-p="${p}" transform="${tf}translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc([t.desc, h && 'hold: ' + h.desc].filter(Boolean).join(', '))}">${inner}</g>`;
 }
 const board = document.getElementById('board');
 board.addEventListener('click', e => { const c = e.target.closest('.cap'); if (c) { sel = +c.dataset.p; draw(); } });
@@ -151,7 +151,8 @@ function detail() {
   const el = document.getElementById('detail');
   if (sel === null) { el.innerHTML = ''; return; }
   const k = D.layers[layer].keys[sel];
-  const tap = k.tap.kind === 'trans' ? `${D.layers[0].keys[sel].tap.desc} (from ${D.layers[0].name})` : k.tap.desc || '–';
+  const bk = D.layers[0].keys[sel];
+  const tap = k.tap.kind === 'trans' ? `${bk.tap.desc || bk.hold?.desc || '–'} (from ${D.layers[0].name})` : k.tap.desc || '–';
   el.innerHTML = `<div><p class="lbl">${esc(D.layers[layer].name)} · ${esc(D.posName[sel])}</p><p class="val">Tap: ${esc(tap)}${k.knob ? `<small>${esc(k.knob)}</small>` : ''}</p></div>
   <div><p class="lbl">Hold</p><p class="val">${k.hold ? esc(k.hold.desc) + (k.hold.ms ? `<small>after ${k.hold.ms} ms</small>` : '') : '–'}</p></div>
   <div><p class="lbl">Binding (position ${sel})</p><p class="val"><code>${esc(k.raw)}</code></p></div>`;

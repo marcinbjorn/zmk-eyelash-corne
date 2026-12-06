@@ -31,22 +31,26 @@ def main(argv):
         return 1
     text = dts.emit(cfg)
     path = os.path.join(REPO, cfg.keymap_path)
+    try:
+        with open(path, encoding='utf-8') as f:
+            current = f.read().replace('\r\n', '\n')
+    except OSError:
+        current = None
     if check:
-        try:
-            with open(path, encoding='utf-8') as f:
-                current = f.read().replace('\r\n', '\n')
-        except OSError:
-            current = None
         if current != text:
             print(f'{cfg.keymap_path} is not what keymap.toml generates. '
                   'Run: python keymap-gen/generate.py and commit both files.', file=sys.stderr)
             return 1
         print(f'OK: keymap.toml is valid and {cfg.keymap_path} is up to date.')
         return 0
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+    if current == text:
+        # also on a CRLF checkout: rewriting would only show a phantom change
+        print(f'{cfg.keymap_path}: unchanged')
+    else:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        print(f'{cfg.keymap_path}: {len(cfg.layers)} layers written')
     data = page.write(cfg)
-    print(f'{cfg.keymap_path}: {len(cfg.layers)} layers written')
     print(f'{page.OUT}: HEAD {data["head"]}, flashed {data["flashed"]}, {len(data["pending"])} pending commit(s)')
     return 0
 

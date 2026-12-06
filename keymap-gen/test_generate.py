@@ -61,6 +61,23 @@ class Generated(unittest.TestCase):
         self.assertEqual(got['holdTaps'], exp['holdTaps'])
         self.assertEqual(got['knob'], exp['knob'])
 
+    def test_page_without_git_or_flashed(self):
+        import contextlib
+        import io
+        import tempfile
+        cfg = config.parse(SOURCE, REPO)
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            cfg.root = tmp  # no flashed.txt, not a git repository
+            data = page.build_data(cfg)
+            os.makedirs(os.path.join(tmp, 'keymap-page'))
+            with open(os.path.join(tmp, page.FLASHED), 'w', encoding='utf-8') as f:
+                f.write('abc1234\n')
+            data2 = page.build_data(cfg)
+        self.assertEqual((data['flashed'], data['pending']), ('?', []))
+        self.assertEqual(data2['flashed'], 'abc1234')
+        self.assertIn('warning', err.getvalue())
+
     def test_groups_ordered_with_colours(self):
         got = page.build_data(self.cfg, with_git=False)
         self.assertEqual([g['id'] for g in got['groups']][:3], ['type', 'mod', 'edit'])
@@ -187,6 +204,33 @@ class Validation(unittest.TestCase):
 
     def test_unknown_field(self):
         self.assertError('knob_name = ', 'knob_label = ', '[positions]: unknown field "knob_label"')
+
+    def test_bad_placeholder_layer_keys(self):
+        self.assertError('"{layer} layer while held"', '"{lyr} layer while held"',
+                         '[layer_keys] hold: bad placeholder', '{layer}')
+
+    def test_bad_placeholder_default_name(self):
+        self.assertError('default_name = "{cap} key"', 'default_name = "{x} key"',
+                         '[positions] default_name: bad placeholder', '{cap}')
+
+    def test_bad_placeholder_transparent(self):
+        self.assertError('desc = "Same as {base}"', 'desc = "Same as {x}"', '[transparent] desc: bad placeholder')
+
+    def test_raw_dts_field_types(self):
+        msg = self.errors('node = "home_row_mod_left"', 'node = 5')
+        self.assertIn('[holdtaps.hml] node: must be a string', msg)
+        self.assertError('sensors = "&rsr_vol &rsr_trans"', 'sensors = 1', '[board] sensors: must be a string')
+        self.assertError('binding = "&soft_off"', 'binding = 1', '[[combos]] softoff binding: must be a string')
+        self.assertError('name = "softoff"', 'name = 2', '[[combos]] #1 name: must be a string')
+        self.assertError('positions = [1, 15, 29]', 'positions = "1 15 29"', 'softoff: positions must be a list')
+        self.assertError('positions = [1, 15, 29]', 'positions = [1, "15", 29]', "position '15' out of range")
+
+    def test_group_id_word(self):
+        self.assertError('media = { name', '"my media" = { name', '[groups] "my media": a group id may only use')
+
+    def test_layer_name_characters(self):
+        for bad in ('NUM BER', 'NUM(BER', 'NUM,BER', "NUM'BER"):
+            self.assertError('name = "NUMBER"', f'name = "{bad}"', f'layer name "{bad}": no spaces')
 
     def test_all_errors_reported_together(self):
         msg = self.errors('F19  N1  N2', 'F19  XYZ  N2')

@@ -3,6 +3,7 @@ import datetime
 import json
 import os
 import subprocess
+import sys
 
 TEMPLATE = 'keymap-page/template.html'
 OUT = 'keymap-page/out/index.html'
@@ -91,11 +92,17 @@ def build_data(c, with_git=True):
     data = {'layers': layers, 'layout': c.layout, 'groups': c.groups, 'holdTaps': hold_taps, 'posName': pos_name,
             'knob': c.knob, 'transparent': {'hides_with': c.trans_hides_with}}
     if with_git:
-        with open(os.path.join(c.root, FLASHED), encoding='utf-8') as f:
-            flashed = f.read().strip()
-        head = git(c.root, 'rev-parse', '--short', 'HEAD')
-        pending = [] if head == flashed else [
-            l for l in git(c.root, 'log', '--format=%h·%s', f'{flashed}..HEAD', '--', *PENDING_PATHS).split('\n') if l]
+        flashed = head = '?'
+        pending = []
+        try:
+            with open(os.path.join(c.root, FLASHED), encoding='utf-8') as f:
+                flashed = f.read().strip()
+            head = git(c.root, 'rev-parse', '--short', 'HEAD')
+            if head != flashed:
+                pending = [l for l in git(c.root, 'log', '--format=%h·%s', f'{flashed}..HEAD', '--',
+                                          *PENDING_PATHS).split('\n') if l]
+        except (OSError, subprocess.CalledProcessError) as e:
+            print(f'warning: page firmware status incomplete ({e})', file=sys.stderr)
         data.update(head=head, flashed=flashed, pending=pending, built=datetime.date.today().isoformat())
     return data
 

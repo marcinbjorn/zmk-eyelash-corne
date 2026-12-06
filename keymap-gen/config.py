@@ -11,6 +11,7 @@ KEYCODES_FILE = os.path.join(HERE, 'zmk-keycodes.txt')
 ARG_TYPES = ('key', 'layer', 'word')
 COLOR = re.compile(r'#[0-9a-fA-F]{6}$')
 WORD = re.compile(r'[A-Za-z0-9_]+$')
+LAYER_NAME = re.compile(r'''[^\s'"(),]+$''')
 DTS_LABEL = re.compile(r'^\s*(\w+)\s*:\s*[\w,-]+\s*\{', re.M)
 
 SCHEMA = {
@@ -115,6 +116,25 @@ class Validator:
         if g not in self.group_ids:
             self.err(f'{where}: unknown group "{g}"')
 
+    def placeholders(self, text, where, **kw):
+        """Trial-format a text with {name} placeholders; report unknown ones."""
+        if not isinstance(text, str):
+            self.err(f'{where}: must be a string')
+            return False
+        try:
+            text.format(**kw)
+        except (KeyError, IndexError, ValueError) as e:
+            allowed = ', '.join('{' + k + '}' for k in kw) or 'none'
+            self.err(f'{where}: bad placeholder in {text!r} ({e!r}); allowed: {allowed}')
+            return False
+        return True
+
+    def string(self, value, where):
+        if not isinstance(value, str):
+            self.err(f'{where}: must be a string, found {value!r}')
+            return False
+        return True
+
     def position(self, p, where):
         if not isinstance(p, int) or isinstance(p, bool) or not 0 <= p < self.npos:
             self.err(f'{where}: position {p!r} out of range 0..{self.npos - 1}')
@@ -146,6 +166,8 @@ class Validator:
             self.err('[board] rows must be a list of positive numbers')
             c.rows = []
         c.sensors = board.get('sensors', '')
+        if not self.string(c.sensors, '[board] sensors'):
+            c.sensors = ''
         c.keymap_path = board.get('keymap', 'config/eyelash_corne.keymap')
         c.layout_path = board.get('layout', '')
         c.layout = []
@@ -162,6 +184,8 @@ class Validator:
         groups = self.table(data, 'groups')
         c.groups = []
         for gid, g in groups.items():
+            if not WORD.match(gid):
+                self.err(f'[groups] "{gid}": a group id may only use letters, digits and _')
             if not isinstance(g, dict):
                 self.err(f'[groups] {gid}: must be a table')
                 continue
@@ -229,6 +253,8 @@ class Validator:
             if missing:
                 self.err(f'[holdtaps.{name}]: missing {", ".join(missing)}')
                 continue
+            if not all([self.string(h[f], f'[holdtaps.{name}] {f}') for f in ('node', 'name', 'flavor', 'hold', 'tap')]):
+                continue
             for f in ('hold_ms', 'quick_tap_ms', 'idle_ms'):
                 if not isinstance(h[f], int) or h[f] < 0:
                     self.err(f'[holdtaps.{name}]: {f} must be a whole number of ms')
@@ -288,6 +314,8 @@ class Validator:
         c.knob_name = pos.get('knob_name', '')
         c.knob_note = pos.get('knob_note', '')
         c.default_name = pos.get('default_name', '{cap} key')
+        if not self.placeholders(c.default_name, '[positions] default_name', cap=''):
+            c.default_name = '{cap}'
         c.pos_names = {}
         for k, n in (pos.get('names', {}) or {}).items():
             try:
@@ -312,6 +340,11 @@ class Validator:
             for f in ('name', 'positions', 'binding'):
                 if f not in cb:
                     self.err(f'[[combos]] #{i + 1}: missing {f}')
+                    ok = False
+            if ok:
+                ok = self.string(cb['name'], f'[[combos]] #{i + 1} name') and                     self.string(cb['binding'], f'[[combos]] {cb["name"]} binding')
+                if ok and not (isinstance(cb['positions'], list) and cb['positions']):
+                    self.err(f'[[combos]] {cb["name"]}: positions must be a list of numbers')
                     ok = False
             if ok:
                 for p in cb['positions']:
@@ -356,10 +389,15 @@ class Validator:
 
         lk = self.table(data, 'layer_keys')
         c.layer_hold = self.meaning(lk.get('hold'), '[layer_keys] hold') if 'hold' in lk else None
+        if c.layer_hold and not all([self.placeholders(t, '[layer_keys] hold', layer='') for t in c.layer_hold[1:]]):
+            c.layer_hold = None
+            self.layer_hold_bad = True
 
         tr = self.table(data, 'transparent')
         c.trans_behavior = tr.get('behavior')
         c.trans_desc = tr.get('desc', '')
+        if not self.placeholders(c.trans_desc, '[transparent] desc', base=''):
+            c.trans_desc = ''
         c.trans_hides_with = tr.get('hides_with')
         if tr:
             if c.trans_behavior not in all_beh:
@@ -377,6 +415,8 @@ class Validator:
         for i, n in enumerate(names):
             if not isinstance(n, str) or not n.strip():
                 self.err(f'layer {i + 1} has no name')
+            elif not LAYER_NAME.match(n):
+                self.err(f'layer name "{n}": no spaces, quotes, parentheses or commas')
             elif n in self.layer_index:
                 self.err(f'layer name "{n}" is used twice')
             else:
@@ -385,7 +425,7 @@ class Validator:
         c.layers = []
         for i, l in enumerate(layers):
             c.layers.append(self.layer(c, i, c.layer_names[i], l.get('keys', '') if isinstance(l, dict) else ''))
-        if c.layer_hold is None and any(a.type == 'layer' for l in c.layers if l for cell in l for a in cell.args):
+        if c.layer_hold is None and not getattr(self, 'layer_hold_bad', False) and any(a.type == 'layer' for l in c.layers if l for cell in l for a in cell.args):
             self.err('[layer_keys] hold is missing')
         return c
 
