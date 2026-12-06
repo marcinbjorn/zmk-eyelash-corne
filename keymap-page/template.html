@@ -27,6 +27,11 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px}
 code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
 .pending{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--warn) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--warn) 50%,var(--bg))}
 .pending ul{margin:6px 0 0;padding-left:20px}
+.search{display:flex;align-items:center;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.search input{font:inherit;font-size:16px;width:min(100%,420px);min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.search input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.search span{color:var(--soft)}
+.tab b{font-weight:600;margin-left:6px;padding:0 7px;border-radius:999px;background:#e0201b;color:#fff;font-size:13px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
 .tab{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -79,6 +84,7 @@ td.how{white-space:nowrap;color:var(--soft)}
   <h1>Eyelash Corne keymap</h1>
   <p class="status" id="status"></p>
   <div id="pending"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search keys, e.g. focus up" autocomplete="off" spellcheck="false" aria-label="Search keys"><span id="qn"></span></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="board" id="board"></div>
   <div class="legend" id="legend"></div>
@@ -98,7 +104,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const G = Object.fromEntries(D.groups.map(g => [g.id, g]));
 D.groups.forEach(g => document.documentElement.style.setProperty('--g-' + g.id, g.color));
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-let layer = 0, sel = null;
+let layer = 0, sel = null, q = [];
+const hay = D.layers.map((l, li) => l.keys.map((k, p) => k.tap.kind === 'trans' ? '' :
+  [l.name, D.posName[p], k.tap.cap, k.tap.desc, k.hold?.cap, k.hold?.desc, k.raw, k.knob].filter(Boolean).join(' ').toLowerCase()));
+const esr = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const words = () => q.map(w => w.length <= 2 ? new RegExp('(^|[\\s(,&])' + esr(w) + '($|[\\s),])') : w);
+let qw = [];
+const hit = (li, p) => qw.length > 0 && !!hay[li][p] && qw.every(w => typeof w === 'string' ? hay[li][p].includes(w) : w.test(hay[li][p]));
+const hitsIn = li => q.length ? hay[li].reduce((n, _, p) => n + hit(li, p), 0) : 0;
 let hidden;
 try { const v = localStorage.getItem('kp-hidden-v2'); if (v) hidden = new Set(JSON.parse(v)); } catch (e) {}
 if (!hidden) hidden = new Set();
@@ -110,7 +123,7 @@ if (D.pending.length) document.getElementById('pending').innerHTML =
   `<div class="pending"><b>Not flashed yet:</b><ul>${D.pending.map(p => `<li>${esc(p.split('·').slice(1).join('·'))} <span class="mono">${esc(p.split('·')[0])}</span></li>`).join('')}</ul></div>`;
 
 const tabs = document.getElementById('tabs');
-tabs.innerHTML = D.layers.map((l, i) => `<button class="tab" role="tab" id="tab-${i}" data-i="${i}">${esc(l.name)}</button>`).join('');
+const drawTabs = () => tabs.innerHTML = D.layers.map((l, i) => { const n = hitsIn(i); return `<button class="tab" role="tab" id="tab-${i}" data-i="${i}" aria-selected="${i === layer}">${esc(l.name)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('');
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { location.hash = slug(D.layers[+b.dataset.i].name); } });
 
 const groupsOf = k => [k.tap?.g, k.hold?.g].filter(Boolean);
@@ -132,7 +145,7 @@ const fit = (s, max, w) => Math.min(max, Math.floor(w / Math.max(1, [...String(s
 function capSvg(k, p) {
   const [x, y, r, rx, ry] = L[p];
   const tf = r ? `rotate(${r / 100} ${rx} ${ry}) ` : '';
-  const dim = '';
+  const dim = q.length && !hit(layer, p) ? ' dim' : '';
   const t = k.tap, h = k.hold && !hidden.has(k.hold.g) ? k.hold : null;
   const trans = t.kind === 'trans';
   const tOff = hidden.has(t.g) || (trans && hidden.has(D.transparent.hides_with));
@@ -162,10 +175,18 @@ function draw() {
   const l = D.layers[layer];
   board.innerHTML = `<svg viewBox="${VB}" role="img" aria-label="${esc(l.name)} layer"><defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#cfd2d7"/><rect width="5" height="14" fill="#b3b7be"/></pattern></defs>${l.keys.map((k, p) => p === sel ? '' : capSvg(k, p)).join('')}${sel !== null ? capSvg(l.keys[sel], sel) : ''}</svg>`;
   document.querySelectorAll('.grp tbody tr').forEach(r => r.classList.toggle('on', +r.dataset.li === layer && +r.dataset.p === sel));
-  [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', i === layer));
+  drawTabs();
+  let total = 0;
+  document.querySelectorAll('.grp').forEach(el => {
+    let shown = 0;
+    el.querySelectorAll('tbody tr').forEach(r => { const ok = !q.length || hit(+r.dataset.li, +r.dataset.p); r.hidden = !ok; shown += ok; });
+    el.dataset.empty = q.length && !shown ? '1' : '';
+  });
+  D.layers.forEach((_, i) => total += hitsIn(i));
+  document.getElementById('qn').textContent = q.length ? (total ? `${total} ${total === 1 ? 'key' : 'keys'}` : 'No match') : '';
   [...legend.children].forEach(c => c.setAttribute('aria-pressed', c.id === 'all' ? hidden.size === 0 : !hidden.has(c.dataset.g)));
   document.getElementById('all').textContent = hidden.size ? 'Show all' : 'Hide all';
-  document.querySelectorAll('.grp').forEach(el => el.hidden = hidden.has(el.dataset.g));
+  document.querySelectorAll('.grp').forEach(el => el.hidden = hidden.has(el.dataset.g) || el.dataset.empty === '1');
   detail();
 }
 
@@ -187,6 +208,19 @@ const H = Object.entries(D.holdTaps);
 document.getElementById('settings').innerHTML = `<thead><tr><th>Behaviour</th><th>Hold time</th><th>Idle before</th><th>Quick tap</th><th>Flavor</th></tr></thead><tbody>${H.map(([id, h]) =>
   `<tr><td>${esc(h.name)} <span class="mono">&amp;${esc(id)}</span></td><td>${h.term} ms</td><td>${h.idle} ms</td><td>${h.quick} ms</td><td>${esc(h.flavor)}</td></tr>`).join('')}</tbody>`;
 
+const qi = document.getElementById('q');
+const firstHit = () => { for (const li of [layer, ...D.layers.keys()]) for (let p = 0; p < hay[li].length; p++) if (hit(li, p)) return [li, p]; return null; };
+const go = (li, p) => { sel = p; const name = slug(D.layers[li].name); if (location.hash.slice(1) !== name) location.hash = name; else draw(); };
+qi.addEventListener('input', () => {
+  q = qi.value.toLowerCase().split(/\s+/).filter(Boolean);
+  qw = words();
+  if (q.length && !hitsIn(layer)) { const f = firstHit(); if (f) { go(f[0], sel); return; } }
+  draw();
+});
+qi.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { qi.value = ''; q = []; qw = []; draw(); }
+  if (e.key === 'Enter') { const f = firstHit(); if (f) go(f[0], f[1]); }
+});
 const route = () => { const i = D.layers.findIndex(l => slug(l.name) === location.hash.slice(1)); layer = i < 0 ? 0 : i; draw(); };
 addEventListener('hashchange', route);
 route();
