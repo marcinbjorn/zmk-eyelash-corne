@@ -38,7 +38,7 @@ The keyboard now supports key remapping via DYA STUDIO. Chinese users should con
 5. Flash the left half only.
 6. Put the flashed commit in `keymap-page/flashed.txt`.
 7. Run `python keymap-gen/generate.py` again.
-8. Republish the keymap page.
+8. Nothing to publish: the page is the local file `keymap-page/out/index.html`. NUMBER + Tab (F13, main.ahk) shows it in a Chrome app window.
 
 The pre-commit hook (`git config core.hooksPath .githooks`) runs `python keymap-gen/generate.py --check`.
 Tests: `python -m unittest discover keymap-gen`.
