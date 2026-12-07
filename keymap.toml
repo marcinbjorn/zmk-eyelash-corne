@@ -17,9 +17,9 @@ layout = "keymap-page/layout.json"
 [[layers]]
 name = "QWERTY"
 keys = '''
-gresc    Q              W             E                R                hml(LC(T),T)                    --         Y          U                I             O            P               BSPC
+gresc    Q              W             E                R                hsl(LC(T),T)                    --         Y          U                I             O            P               BSPC
 TAB      hlp(LGUI,A)    hml(LALT,S)   hml(LSHFT,D)     hml(LCTRL,F)     hlg(0,G)                    --  --  --     H          hmr(RCTRL,J)     hmr(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
-BSLH     hml(LC(Z),Z)   hml(LC(X),X)  hml(LC(C),C)     hml(LG(V),V)     hml(LC(B),B)     C_MUTE         --         N          M                COMMA         DOT          FSLH            DEL
+BSLH     hsl(LC(Z),Z)   hsl(LC(X),X)  hsl(LC(C),C)     hsl(LG(V),V)     hsl(LC(B),B)     C_MUTE         --         N          M                COMMA         DOT          FSLH            DEL
 # thumbs: left outer, middle, inner | right inner, middle, outer
 lt(Fn,ESC)  lt(SYMBOL,BSPC)  lt(NUMBER,SPACE)     lt(NUMBER,RET)  lt(SYMBOL,DEL)  mo(Fn)
 '''
@@ -257,13 +257,13 @@ behavior = "trans"
 desc = "Same as {base}"
 hides_with = "type"
 
-# Hold-taps: cell hml(HOLD,TAP). only_with = sets from [positions.sets] whose keys trigger the hold.
+# Hold-taps: cell hml(HOLD,TAP). quick_tap_ms 0 on the modifiers (2026-12-07): tap then hold never repeats the letter. only_with = sets from [positions.sets] whose keys trigger the hold.
 [holdtaps.hml]
 node = "home_row_mod_left"
 name = "Hold-tap left hand"
 flavor = "tap-preferred"
 hold_ms = 250
-quick_tap_ms = 175
+quick_tap_ms = 0
 idle_ms = 150
 only_with = ["right", "middle", "thumbs"]
 on_release = true
@@ -275,7 +275,7 @@ node = "home_row_mod_right"
 name = "Hold-tap right hand"
 flavor = "tap-preferred"
 hold_ms = 250
-quick_tap_ms = 175
+quick_tap_ms = 0
 idle_ms = 150
 only_with = ["left", "middle", "thumbs"]
 on_release = true
@@ -287,7 +287,7 @@ node = "home_row_mod_left_pinky"
 name = "Hold-tap left pinky"
 flavor = "tap-preferred"
 hold_ms = 300
-quick_tap_ms = 175
+quick_tap_ms = 0
 idle_ms = 150
 only_with = ["right", "middle", "thumbs"]
 on_release = true
@@ -299,9 +299,21 @@ node = "home_row_mod_right_pinky"
 name = "Hold-tap right pinky"
 flavor = "tap-preferred"
 hold_ms = 300
-quick_tap_ms = 175
+quick_tap_ms = 0
 idle_ms = 150
 only_with = ["left", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hsl]
+node = "hold_tap_left_shortcut"
+name = "Hold-tap left shortcut"
+flavor = "tap-preferred"
+hold_ms = 250
+quick_tap_ms = 175
+idle_ms = 150
+only_with = ["right", "middle", "thumbs"]
 on_release = true
 hold = "kp"
 tap = "kp"

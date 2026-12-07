@@ -156,7 +156,7 @@ class Validation(unittest.TestCase):
                          'unknown behaviour or key code "XYZ"')
 
     def test_unknown_key_in_argument(self):
-        self.assertError('hml(LC(T),T)', 'hml(LC(T),TT)', 'layer QWERTY, row 1, key 6 (position 5)',
+        self.assertError('hsl(LC(T),T)', 'hml(LC(T),TT)', 'layer QWERTY, row 1, key 6 (position 5)',
                          'unknown key code "TT"')
 
     def test_unknown_modifier(self):
@@ -199,7 +199,7 @@ class Validation(unittest.TestCase):
         self.assertError('color = "#d33f87"', 'color = "pink"', "[groups] media: color 'pink' is not #rrggbb")
 
     def test_broken_position_not_none(self):
-        self.assertError('hml(LC(T),T)  --', 'hml(LC(T),T)  Q', 'layer QWERTY, row 1, key 7 (position 6): "Q"',
+        self.assertError('hsl(LC(T),T)  --', 'hsl(LC(T),T)  Q', 'layer QWERTY, row 1, key 7 (position 6): "Q"',
                          'broken position')
 
     def test_holdtap_unknown_set(self):

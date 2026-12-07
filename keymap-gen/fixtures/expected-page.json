@@ -44,8 +44,8 @@
      }
     },
     {
-     "raw": "&hml LC(T) T",
-     "ht": "hml",
+     "raw": "&hsl LC(T) T",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "T",
@@ -310,8 +310,8 @@
      }
     },
     {
-     "raw": "&hml LC(Z) Z",
-     "ht": "hml",
+     "raw": "&hsl LC(Z) Z",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "Z",
@@ -325,8 +325,8 @@
      }
     },
     {
-     "raw": "&hml LC(X) X",
-     "ht": "hml",
+     "raw": "&hsl LC(X) X",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "X",
@@ -340,8 +340,8 @@
      }
     },
     {
-     "raw": "&hml LC(C) C",
-     "ht": "hml",
+     "raw": "&hsl LC(C) C",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "C",
@@ -355,8 +355,8 @@
      }
     },
     {
-     "raw": "&hml LG(V) V",
-     "ht": "hml",
+     "raw": "&hsl LG(V) V",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "V",
@@ -370,8 +370,8 @@
      }
     },
     {
-     "raw": "&hml LC(B) B",
-     "ht": "hml",
+     "raw": "&hsl LC(B) B",
+     "ht": "hsl",
      "tap": {
       "g": "type",
       "cap": "B",
@@ -1770,7 +1770,7 @@
    "name": "Hold-tap left hand",
    "flavor": "tap-preferred",
    "term": 250,
-   "quick": 175,
+   "quick": 0,
    "idle": 150,
    "onRelease": true
   },
@@ -1778,7 +1778,7 @@
    "name": "Hold-tap right hand",
    "flavor": "tap-preferred",
    "term": 250,
-   "quick": 175,
+   "quick": 0,
    "idle": 150,
    "onRelease": true
   },
@@ -1786,7 +1786,7 @@
    "name": "Hold-tap left pinky",
    "flavor": "tap-preferred",
    "term": 300,
-   "quick": 175,
+   "quick": 0,
    "idle": 150,
    "onRelease": true
   },
@@ -1794,6 +1794,14 @@
    "name": "Hold-tap right pinky",
    "flavor": "tap-preferred",
    "term": 300,
+   "quick": 0,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hsl": {
+   "name": "Hold-tap left shortcut",
+   "flavor": "tap-preferred",
+   "term": 250,
    "quick": 175,
    "idle": 150,
    "onRelease": true
