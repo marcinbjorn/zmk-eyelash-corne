@@ -154,8 +154,8 @@
      }
     },
     {
-     "raw": "&hml LSHFT D",
-     "ht": "hml",
+     "raw": "&hsh LSHFT D",
+     "ht": "hsh",
      "tap": {
       "g": "type",
       "cap": "D",
@@ -165,7 +165,7 @@
       "g": "mod",
       "cap": "Shift",
       "desc": "Shift (left)",
-      "ms": 250
+      "ms": 200
      }
     },
     {
@@ -249,8 +249,8 @@
      }
     },
     {
-     "raw": "&hmr RSHFT K",
-     "ht": "hmr",
+     "raw": "&hrs RSHFT K",
+     "ht": "hrs",
      "tap": {
       "g": "type",
       "cap": "K",
@@ -260,7 +260,7 @@
       "g": "mod",
       "cap": "Shift",
       "desc": "Shift (right)",
-      "ms": 250
+      "ms": 200
      }
     },
     {
@@ -1778,6 +1778,22 @@
    "name": "Hold-tap right hand",
    "flavor": "tap-preferred",
    "term": 250,
+   "quick": 0,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hsh": {
+   "name": "Hold-tap Shift left",
+   "flavor": "balanced",
+   "term": 200,
+   "quick": 0,
+   "idle": 150,
+   "onRelease": true
+  },
+  "hrs": {
+   "name": "Hold-tap Shift right",
+   "flavor": "balanced",
+   "term": 200,
    "quick": 0,
    "idle": 150,
    "onRelease": true

@@ -18,7 +18,7 @@ layout = "keymap-page/layout.json"
 name = "QWERTY"
 keys = '''
 gresc    Q              W             E                R                hsl(LC(T),T)                    --         Y          U                I             O            P               BSPC
-TAB      hlp(LGUI,A)    hml(LALT,S)   hml(LSHFT,D)     hml(LCTRL,F)     hlg(0,G)                    --  --  --     H          hmr(RCTRL,J)     hmr(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
+TAB      hlp(LGUI,A)    hml(LALT,S)   hsh(LSHFT,D)     hml(LCTRL,F)     hlg(0,G)                    --  --  --     H          hmr(RCTRL,J)     hrs(RSHFT,K)  hmr(RALT,L)  hrp(RGUI,SEMI)  SQT
 BSLH     hsl(LC(Z),Z)   hsl(LC(X),X)  hsl(LC(C),C)     hsl(LG(V),V)     hsl(LC(B),B)     C_MUTE         --         N          M                COMMA         DOT          FSLH            DEL
 # thumbs: left outer, middle, inner | right inner, middle, outer
 lt(Fn,ESC)  lt(SYMBOL,BSPC)  lt(NUMBER,SPACE)     lt(NUMBER,RET)  lt(SYMBOL,DEL)  mo(Fn)
@@ -275,6 +275,32 @@ node = "home_row_mod_right"
 name = "Hold-tap right hand"
 flavor = "tap-preferred"
 hold_ms = 250
+quick_tap_ms = 0
+idle_ms = 150
+only_with = ["left", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+# Shift on D and K (2026-12-07): balanced, so a key of the other hand pressed AND released while D/K is held
+# gives Shift however fast; 200 ms for a plain hold. tap-preferred at 250 ms lost Shift in fast typing.
+[holdtaps.hsh]
+node = "home_row_shift_left"
+name = "Hold-tap Shift left"
+flavor = "balanced"
+hold_ms = 200
+quick_tap_ms = 0
+idle_ms = 150
+only_with = ["right", "middle", "thumbs"]
+on_release = true
+hold = "kp"
+tap = "kp"
+
+[holdtaps.hrs]
+node = "home_row_shift_right"
+name = "Hold-tap Shift right"
+flavor = "balanced"
+hold_ms = 200
 quick_tap_ms = 0
 idle_ms = 150
 only_with = ["left", "middle", "thumbs"]

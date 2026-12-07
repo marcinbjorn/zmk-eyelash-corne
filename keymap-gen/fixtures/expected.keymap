@@ -60,6 +60,32 @@
             bindings = <&kp>, <&kp>;
         };
 
+        hsh: home_row_shift_left {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Hold-tap Shift left";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <7 8 9 10 11 12 22 23 24 25 26 27 36 37 38 39 40 41 6 19 20 21 34 35 42 43 44 45 46 47>;
+            hold-trigger-on-release;
+            bindings = <&kp>, <&kp>;
+        };
+
+        hrs: home_row_shift_right {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Hold-tap Shift right";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 13 14 15 16 17 18 28 29 30 31 32 33 6 19 20 21 34 35 42 43 44 45 46 47>;
+            hold-trigger-on-release;
+            bindings = <&kp>, <&kp>;
+        };
+
         hlp: home_row_mod_left_pinky {
             compatible = "zmk,behavior-hold-tap";
             display-name = "Hold-tap left pinky";
@@ -151,7 +177,7 @@
             display-name = "QWERTY";
             bindings = <
 &gresc  &kp Q  &kp W  &kp E  &kp R  &hsl LC(T) T    &none    &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BSPC
-&kp TAB  &hlp LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &hlg 0 G    &none  &none  &none    &kp H  &hmr RCTRL J  &hmr RSHFT K  &hmr RALT L  &hrp RGUI SEMI  &kp SQT
+&kp TAB  &hlp LGUI A  &hml LALT S  &hsh LSHFT D  &hml LCTRL F  &hlg 0 G    &none  &none  &none    &kp H  &hmr RCTRL J  &hrs RSHFT K  &hmr RALT L  &hrp RGUI SEMI  &kp SQT
 &kp BSLH  &hsl LC(Z) Z  &hsl LC(X) X  &hsl LC(C) C  &hsl LG(V) V  &hsl LC(B) B    &kp C_MUTE    &none    &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp DEL
 &lt 3 ESC  &lt 2 BSPC  &lt 1 SPACE    &lt 1 RET  &lt 2 DEL  &mo 3
             >;
