@@ -175,7 +175,7 @@
             bindings = <
 &kp LS(F19)  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5    &none    &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11
 &kp LS(F13)  &kp LS(F14)  &kp LS(F15)  &kp LS(F16)  &kp LS(F17)  &kp LS(F18)    &none  &none  &none    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp PSCRN  &kp F12
-&kp LS(F20)  &bootloader  &none  &none  &none  &kp F24    &kp C_MUTE    &none    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END  &bootloader  &kp PAUSE_BREAK
+&kp LS(F20)  &bootloader  &bt BT_CLR  &bt BT_PRV  &bt BT_NXT  &kp F24    &kp C_MUTE    &none    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END  &bootloader  &kp PAUSE_BREAK
 &trans  &trans  &trans    &trans  &trans  &trans
             >;
 

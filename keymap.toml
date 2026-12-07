@@ -47,7 +47,7 @@ name = "Fn"
 keys = '''
 LS(F19)  F1             F2            F3               F4               F5                              --         F6         F7               F8            F9           F10             F11
 LS(F13)  LS(F14)        LS(F15)       LS(F16)          LS(F17)          LS(F18)                     --  --  --     LEFT       DOWN             UP            RIGHT        PSCRN           F12
-LS(F20)  bootloader     --            --               --               F24              C_MUTE         --         HOME       PG_DN            PG_UP         END          bootloader      PAUSE_BREAK
+LS(F20)  bootloader     bt(BT_CLR)    bt(BT_PRV)       bt(BT_NXT)       F24              C_MUTE         --         HOME       PG_DN            PG_UP         END          bootloader      PAUSE_BREAK
 __          __               __                   __              __              __
 '''
 
@@ -230,6 +230,7 @@ key_repeat = []
 bootloader = []
 studio_unlock = []
 out = ["word"]
+bt = ["word"]
 rgb_ug = ["word"]
 
 # What a behaviour cell does, for the page: exact cell text -> [group, cap, description].
@@ -241,6 +242,9 @@ key_repeat = ["type", "Repeat", "Repeat the last key"]
 bootloader = ["sys", "Boot", "Bootloader: this half shows up as a USB drive for flashing"]
 studio_unlock = ["sys", "Unlock", "Unlock ZMK Studio"]
 "out(OUT_TOG)" = ["sys", "USB/BT", "Switch output USB ↔ Bluetooth"]
+"bt(BT_CLR)" = ["sys", "BT clear", "Forget the PC paired on this Bluetooth profile (then pair again)"]
+"bt(BT_PRV)" = ["sys", "BT prev", "Previous Bluetooth profile"]
+"bt(BT_NXT)" = ["sys", "BT next", "Next Bluetooth profile"]
 "rgb_ug(RGB_SPI)" = ["sys", "RGB fx+", "Underglow effect speed up"]
 
 # A layer argument (lt hold, mo) on the page. {layer} = the layer's name.
